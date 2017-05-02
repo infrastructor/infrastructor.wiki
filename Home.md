@@ -5,20 +5,22 @@ Inline Inventory defines a set of node to setup within the same file where setup
 ```groovy
 inlineInventory {
     // single line declaration
-    node id: 'node_A', host: 'server-1', port: 22, username: 'devops', password: 'secret', keyfile: 'private.key', tags: [web: true, priority: 1], metadata: [message: 'any data you want to associate with this node']  
-    node id: 'node_B', host: 'server-2', port: 22, username: 'devops', password: 'secret', keyfile: 'private.key', tags: [web: false, priority: 2], metadata: [mydata: 'another data here'] 
+    node id: 'node_A', host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]  
+    node id: 'node_B', host: 'server-2', username: 'devops', password: 'secret', tags: [db: true, priority: 2] 
     // mixed declaration
-    node(id: 'node_C', host: 'server-3', port: 22) {
+    node(id: 'node_C', host: 'server-3') {
         username = 'devops'
         keyfile = 'another.key'
         tags = [db: true, priority: 0]
     }
     // multiline declaration
     node {
+        id = 'node_D'
         host = 'server-4'
         username = 'devops'
         keyfile  = 'devops.key'
-        tags     = [monitoring: true]
+        tags     = [monitoring: true, priority: 2]
+        metadata = [mydata: 'some data here'] 
     }
 }.setup {
     // setup actions will be here
@@ -26,15 +28,16 @@ inlineInventory {
 ```
 A node can have following attributes:
 
-| Attribute Name | Type   | Required | Default Value | Description      |
+| Attribute | Type | Required | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
-| id | String | no | '' | define a node id |
-| host | String | yes | '' | host IP or host name |
+| id | String | no | empty string | define a node id |
+| host | String | yes | empty string | host IP or host name |
 | port | Integer | no | 22 | ssh port to connect to |
-| username | String | yes | '' | SSH user name |
-| keyfile | String | no | '' | path to SSH private key file |
-| tags | Map | no | [:] | A map of tags (key-value pair) to group nodes by |
-| metadata | Map | no | [:] | any metadata to associate with the node |
+| username | String | yes | empty string | SSH user name |
+| password | String | no | empty string | SSH password |
+| keyfile | String | no | empty string | path to SSH private key file |
+| tags | Map | no | empty map | A map of tags (key-value pair) to group nodes by |
+| metadata | Map | no | empty map | any metadata to associate with the node |
 #### examples
 Define an inline inventory with 2 nodes and a simple setup script:
 ```groovy
