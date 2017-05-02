@@ -8,7 +8,7 @@ inlineInventory {
     node id: 'node_A', host: 'server-1', port: 22, username: 'devops', password: 'secret', keyfile: 'private.key', tags: [web: true, priority: 1], metadata: [message: 'any data you want to associate with this node']  
     node id: 'node_B', host: 'server-2', port: 22, username: 'devops', password: 'secret', keyfile: 'private.key', tags: [web: false, priority: 2], metadata: [mydata: 'another data here'] 
     // mixed declaration
-    node(id: 'node_C', host: 'server-3'., port: 22) {
+    node(id: 'node_C', host: 'server-3', port: 22) {
         username = 'devops'
         keyfile = 'another.key'
         tags = [db: true, priority: 0]
