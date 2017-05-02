@@ -68,7 +68,7 @@ Use some Groovy syntax sugar for inline inventory declaration:
 inlineInventory {
     (0..4).each {
       node {
-        host = "webserver-$it'
+        host = "webserver-$it"
         username = 'devops'
         keyfile = 'path/to/private.key'
         tags = [web: true]
