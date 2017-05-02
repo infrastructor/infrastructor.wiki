@@ -5,17 +5,17 @@ Inline Inventory defines a set of node to setup within the same file where setup
 ```groovy
 inlineInventory {
     // single line declaration
-    node id: 'node_A', host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]  
-    node id: 'node_B', host: 'server-2', username: 'devops', password: 'secret', tags: [db: true, priority: 2]
+    node host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]  
+    node host: 'server-2', username: 'devops', password: 'secret', tags: [db: true, priority: 2]
     // mixed declaration
-    node(id: 'node_C', host: 'server-3') {
+    node(id: 'node_A', host: 'server-3') {
       username = 'devops'
       keyfile = 'another.key'
       tags = [db: true, priority: 0]
     }
     // multiline declaration
     node {
-      id = 'node_D'
+      id = 'node_B'
       host = 'server-4'
       username = 'devops'
       keyfile  = 'devops.key'
@@ -28,16 +28,16 @@ inlineInventory {
 ```
 A node can have following attributes:
 
-| Attribute | Type | Required | Default Value | Description |
+| Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
-| id | String | no | empty string | define a node id |
-| host | String | yes | empty string | host IP or host name |
-| port | Integer | no | 22 | ssh port to connect to |
-| username | String | yes | empty string | SSH user name |
-| password | String | no | empty string | SSH password |
-| keyfile | String | no | empty string | path to SSH private key file |
-| tags | Map | no | empty map | A map of tags (key/value pairs) to group nodes by |
-| metadata | Map | no | empty map | any metadata to associate with the node |
+| id | String | yes | empty string | define a node id |
+| host | String | no | empty string | host IP or host name |
+| port | Integer | yes | 22 | ssh port to connect to |
+| username | String | no | empty string | SSH user name |
+| password | String | yes | empty string | SSH password |
+| keyfile | String | yes | empty string | path to SSH private key file |
+| tags | Map | yes | empty map | A map of tags (key/value pairs) to group nodes by |
+| metadata | Map | yes | empty map | any metadata to associate with the node |
 #### Examples
 ##### example 1
 Define an inline inventory with 2 nodes and a simple setup script:
