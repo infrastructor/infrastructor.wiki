@@ -85,7 +85,7 @@ inlineInventory {
 ```
 
 ### Inline Docker Inventory
-### Aws Inbentory
+### Aws Inventory
 ### Managed Aws Inventory
 ## Actions
 ### directory
