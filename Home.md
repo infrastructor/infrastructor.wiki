@@ -238,6 +238,39 @@ inlineInventory {
 }
 ```
 ### insertBlock
+Insert a block of text into a file
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| block | String | no | empty | a text block to insert |
+| position | Enum Integer | yes | START | where to insert the block: START or END |
+| target | String | no | empty | target file path |
+| owner | String | yes | empty | set owner of the file |
+| group | String | yes | empty | set group of the file |
+| mode | String | yes | empty  | mode of the file |
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    insertBlock(sudo: true) {
+      block = 'property=value'
+      position = END
+      target = '/etc/myservice/myservice.conf'
+      owner = 'myservice'
+      group = 'myservice'
+      mode = '600'
+    }
+  }
+}
+```
 ### replace
 ### shell
 ### template
