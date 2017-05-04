@@ -125,8 +125,8 @@ Fetch a file from remote node.
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
-| source | boolean | String | empty | file to fetch |
-| target | boolean | String | empty | destination file name |
+| source | boolean | no | empty | file to fetch |
+| target | boolean | no | empty | destination file name |
 ##### Examples
 ```groovy
 inlineInventory {
@@ -149,8 +149,8 @@ Create a file with a specific content.
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
-| target | boolean | String | empty | destination file name |
-| content | boolean | String | empty | content to write to the file |
+| target | String | no | empty | destination file name |
+| content | String | yes | empty | content to write to the file |
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
@@ -182,8 +182,8 @@ Upload a file to a host.
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
-| source | boolean | String | empty | source file path |
-| target | boolean | String | empty | target file path |
+| source | String | no | empty | source file path |
+| target | String | no | empty | target file path |
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
@@ -210,6 +210,33 @@ inlineInventory {
 }
 ```
 ### group
+Create a group.
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| name | String | no | empty | group name |
+| gid | Integer | yes | empty | group id |
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    group name: 'docker'
+    group name: 'tomcat', gid: 1234
+    group(sudo: true) {
+      name = 'devops'
+      gid  = 7777
+    }
+  }
+}
+```
 ### insertBlock
 ### replace
 ### shell
