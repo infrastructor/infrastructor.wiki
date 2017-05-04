@@ -36,7 +36,7 @@ A node can have following attributes:
 | username | String | no | empty string | SSH user name |
 | password | String | yes | empty string | SSH password |
 | keyfile | String | yes | empty string | path to SSH private key file |
-| tags | Map | yes | empty map | A map of tags (key/value pairs) to group nodes by |
+| tags | Map | yes | empty map | a map of tags (key/value pairs) to group nodes by |
 | metadata | Map | yes | empty map | any metadata to associate with the node |
 #### Examples
 ##### example 1
@@ -103,16 +103,34 @@ directory target: '/var/simple', owner: 'testuser', group: 'testgroup', mode: '0
 #### Examples
 ```groovy
 inlineInventory {
-    node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
-  }.setup {
-    nodes {
-      directory sudo: true, target: '/etc/myservice', owner: 'myservice', group: 'myservice', mode: '0600'
-    }
+  node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+}.setup {
+  nodes {
+    directory sudo: true, target: '/etc/myservice', owner: 'myservice', group: 'myservice', mode: '0600'
   }
+}
+```
+### fetch
+fetch a file from remote node.
+```groovy
+fetch source: '/var/log/syslog', target: '/tmp/syslog', sudo: true
+```
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| source | boolean | String | empty | file to fetch |
+| target | boolean | String | empty | destination file name |
+##### Examples
+```groovy
+inlineInventory {
+  node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+}.setup {
+  nodes {
+    fetch source: '/var/log/syslog', target: '/tmp/syslog', sudo: true
+  }
+}
 ```
 
-
-### fetch
 ### file
 ### upload
 ### group
