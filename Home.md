@@ -177,6 +177,38 @@ inlineInventory {
 }
 ```
 ### upload
+Upload a file to a host.
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| source | boolean | String | empty | source file path |
+| target | boolean | String | empty | target file path |
+| owner | String | yes | empty | set owner of the file |
+| group | String | yes | empty | set group of the file |
+| mode | String | yes | empty  | mode of the file |
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    upload {
+      sudo = true
+      target = '/etc/myservice/config.conf'
+      source = 'configs/config.conf' // relative path can be also used
+      owner = 'devops'
+      group = 'devops'
+      mode = '600'
+    }
+  }
+}
+```
 ### group
 ### insertBlock
 ### replace
