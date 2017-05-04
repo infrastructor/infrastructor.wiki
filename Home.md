@@ -89,6 +89,29 @@ inlineInventory {
 ### Managed Aws Inventory
 ## Actions
 ### directory
+Create a new directory.
+```groovy
+directory target: '/var/simple', owner: 'testuser', group: 'testgroup', mode: '0600'
+```
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| target | String | no | empty string | directory path |
+| owner | String | yes | empty string | set owner of the directory |
+| group | String | yes | empty string | set group of the directory |
+| mode | String | yes | empty string | mode of the directory  |
+#### Examples
+```groovy
+inlineInventory {
+    node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+  }.setup {
+    nodes {
+      directory sudo: true, target: '/etc/myservice', owner: 'myservice', group: 'myservice', mode: '0600'
+    }
+  }
+```
+
+
 ### fetch
 ### file
 ### upload
