@@ -278,7 +278,7 @@ Replace a text block in a file using regexp
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
 | regexp | String | no | empty | a regular expression to search a block to replace |
-| content | String | yes | START | a replacement content |
+| content | String | yes | empty | a replacement content |
 | all | boolean | yes | false | if true replace all occurrences |
 | target | String | no | empty | target file path |
 | owner | String | yes | empty | set owner of the file |
