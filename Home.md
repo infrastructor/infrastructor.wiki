@@ -272,6 +272,53 @@ inlineInventory {
 }
 ```
 ### replace
+Replace a text block in a file using regexp
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| regexp | String | no | empty | a regular expression to search a block to replace |
+| content | String | yes | START | a replacement content |
+| all | boolean | yes | false | if true replace all occurrences |
+| target | String | no | empty | target file path |
+| owner | String | yes | empty | set owner of the file |
+| group | String | yes | empty | set group of the file |
+| mode | String | yes | empty  | mode of the file |
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    file {
+      target  = '/tmp/test.txt'
+      content = """\
+      line 1
+      line 2
+      """
+    }
+
+    replace {
+      target  = '/tmp/test.txt'
+      regexp  = /(?m)line/
+      content = "another"
+      all     = true
+      owner   = 'myservice'
+      group   = 'myservice'
+      mode    = '600'
+    }
+
+    // content of /tmp/test.txt will be
+    // another 1
+    // another 2
+  }
+}
+```
 ### shell
 ### template
 ### user
