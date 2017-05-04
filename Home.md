@@ -90,31 +90,38 @@ inlineInventory {
 ## Actions
 ### directory
 Create a new directory.
-```groovy
-directory target: '/var/simple', owner: 'testuser', group: 'testgroup', mode: '0600'
-```
+
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
-| target | String | no | empty string | directory path |
-| owner | String | yes | empty string | set owner of the directory |
-| group | String | yes | empty string | set group of the directory |
-| mode | String | yes | empty string | mode of the directory  |
+| target | String | no | empty | directory path |
+| owner | String | yes | empty | set owner of the directory |
+| group | String | yes | empty | set group of the directory |
+| mode | String | yes | empty  | mode of the directory  |
 #### Examples
 ```groovy
 inlineInventory {
-  node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
 }.setup {
   nodes {
-    directory sudo: true, target: '/etc/myservice', owner: 'myservice', group: 'myservice', mode: '0600'
+    directory {
+      sudo = true
+      target = '/etc/myservice'
+      owner = 'myservice'
+      group = 'myservice'
+      mode = '0600'
+    }
   }
 }
 ```
 ### fetch
-fetch a file from remote node.
-```groovy
-fetch source: '/var/log/syslog', target: '/tmp/syslog', sudo: true
-```
+Fetch a file from remote node.
+
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
@@ -123,15 +130,52 @@ fetch source: '/var/log/syslog', target: '/tmp/syslog', sudo: true
 ##### Examples
 ```groovy
 inlineInventory {
-  node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
 }.setup {
   nodes {
-    fetch source: '/var/log/syslog', target: '/tmp/syslog', sudo: true
+    fetch sudo: true, source: '/var/log/syslog', target: '/tmp/syslog'
   }
 }
 ```
 
 ### file
+Create a file with a specific content.
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| target | boolean | String | empty | destination file name |
+| content | boolean | String | empty | content to write to the file |
+| owner | String | yes | empty | set owner of the file |
+| group | String | yes | empty | set group of the file |
+| mode | String | yes | empty  | mode of the file |
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    file {
+      sudo = true
+      target = '/etc/myservice/config.conf'
+      content = 'service.property=value'
+      owner = 'devops'
+      group = 'devops'
+      mode = '600'
+    }
+  }
+}
+```
 ### upload
 ### group
 ### insertBlock
