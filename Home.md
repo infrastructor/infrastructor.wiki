@@ -424,9 +424,32 @@ inlineInventory {
   }
 }.setup {
   nodes {
-    user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash' 
+    user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash'
   }
 }
 ```
 
 ### waitForPort
+Wait for node's port is accepting connections.
+
+| Attribute | Type | Optional | Default Value | Description |
+| --------- | ---- | -------- | ------------- | ----------- |
+| port      | Integer | no  | 0 | port to wait for |
+| deplay    | Integer | yes | 1000  | delay between attempts (ms) |
+| attempts  | Integer | yes | 3     | amount of attempts |
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    waitForPort(port: 22, delay: 5000, attempts: 50)
+  }
+}
+```
