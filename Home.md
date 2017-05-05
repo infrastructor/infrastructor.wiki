@@ -403,4 +403,30 @@ database.host=3306
 ```
 
 ### user
+Create a user.
+
+| Attribute | Type | Optional | Default Value | Description |
+| --------- | ---- | -------- | ------------- | ----------- |
+| sudo  | boolean | yes | false | run command with sudo |
+| name  | String  | no  | empty | user's name |
+| uid   | String  | yes | empty | user's uid |
+| shell | String  | yes | empty | user's  shell |
+| home  | String  | yes | empty | user's home directory |
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash' 
+  }
+}
+```
+
 ### waitForPort
