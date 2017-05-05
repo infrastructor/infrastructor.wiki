@@ -326,6 +326,8 @@ Run a shell command.
 | -------------- | ------ | -------- | ------------- | ---------------- |
 | sudo | boolean | yes | false | run command with sudo |
 | command | String | no | false | a command to run |
+
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -350,5 +352,55 @@ inlineInventory {
 ```
 
 ### template
+Create a text file based on given template.
+groovy.text.SimpleTemplateEngine is used for template processing.
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| source | String | no | empty | path to template file |
+| bindings | Map | yes | empty | a map of properties to substitute with |
+| target | String | no | empty | target file path |
+| owner | String | yes | empty | set owner of the file |
+| group | String | yes | empty | set group of the file |
+| mode | String | yes | empty  | mode of the file |
+
+##### Examples
+mytemplate.txt:
+```
+database.host=${databaseHost}
+database.host=${databasePort}
+```
+Setup script:
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    template {
+      source = 'mytemplate.txt'
+      target = '/etc/myservice/myservice.conf'
+      bindings = [
+        databaseHost: "mydbhost",
+        databasePort: 3306
+      ]
+      owner = 'devops'
+      group = 'devops'
+      mode = '600'
+    }
+  }
+}
+```
+Result /etc/myservice/myservice.conf:
+```
+database.host=mydbhost
+database.host=3306
+```
+
 ### user
 ### waitForPort
