@@ -1,5 +1,3 @@
-# Command Reference
-
 ### directory
 Create a new directory.
 
