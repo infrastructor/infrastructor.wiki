@@ -1,5 +1,3 @@
-# Reference
-## Inventory
 ### Inline Inventory
 Inline Inventory defines a set of node to setup within the same file where setup scenario is defined:
 ```groovy
