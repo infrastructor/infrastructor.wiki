@@ -320,6 +320,35 @@ inlineInventory {
 }
 ```
 ### shell
+Run a shell command.
+
+| Attribute | Type | Optional | Default Value | Description |
+| -------------- | ------ | -------- | ------------- | ---------------- |
+| sudo | boolean | yes | false | run command with sudo |
+| command | String | no | false | a command to run |
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    shell sudo: true, command: "apt update"
+    shell "sudo apt update"
+    shell(sudo: true) {
+      command = 'apt update'
+    }
+    shell {
+      sudo = true
+      command = 'apt update'
+    }
+  }
+}
+```
+
 ### template
 ### user
 ### waitForPort
