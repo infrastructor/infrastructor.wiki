@@ -49,16 +49,16 @@ inlineInventory {
       shell 'sudo apt install docker.io'
     }
     nodes(tags: {'db:true'}) {
-      shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQLROOTPASS mysql:latest'
+      shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest'
     }
     nodes(tags: {'db:true'}) {
       shell 'docker run -p 8080:8080 tomcat:latest'
     }
   }
 ```
-MYSQLROOTPASS will be substituted during execution:
+MYSQL_ROOT_PASSWORD will be substituted during execution:
 ```
-infrastructor run -f example.groovy -v MYSQLROOTPASS=mysecret
+infrastructor run -f example.groovy -v MYSQL_ROOT_PASSWORD=mysecret
 ```
 ##### example 2
 Use some Groovy syntax sugar for inline inventory declaration:
@@ -84,4 +84,86 @@ inlineInventory {
 
 ### Inline Docker Inventory
 ### Aws Inventory
+Aws Inventory allows you to define a set of running AWS nodes to be managed with the Infrastructor.
+It is possible to group existing nodes and run provisioning for them.
+
+1. Define which instances a part of an inventory as well as how to establish an SSH connection to them:
+```groovy
+awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+    username = 'ubuntu'
+    keyfile  = 'resources/aws/aws_infrastructor_ci'
+    usePublicIp = true
+    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
+  }.setup {
+    // setup logic will be here
+  }
+```
+2. Let print all nodes from the inventory:
+```groovy
+awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+    username = 'ubuntu'
+    keyfile  = 'resources/aws/aws_infrastructor_ci'
+    usePublicIp = true
+    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
+  }.setup {
+    nodes {
+      println "Node ID: ${node.id}"
+    }
+  }
+```
+
+The scripts above can be run from the command line:
+```
+infrastructor run -f setup.groovy \
+ -v AWS_ACCESS_KEY_ID="your AWS access key here" \
+ -v AWS_SECRET_KEY=|"your AWS access secret key here" \
+ -v AWS_REGION="your AWS region here"
+```
+
+Lets install some packages using apt:
+```groovy
+awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+    username = 'ubuntu'
+    keyfile  = 'resources/aws/aws_infrastructor_ci'
+    usePublicIp = true
+    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
+  }.setup {
+    nodes {
+      shell "sudo apt update"
+      ['mc', 'tmux', 'htop'].each {
+        shell sudo: true, command: "apt install $it -y"
+      }
+    }
+  }
+```
+All examples above use tag "managed = true" as a sign that EC2 instance is a part of inventory. If instances has more than just one tag, we can use it to group instances and apply specific setup for each group:
+
+```groovy
+awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+    username = 'ubuntu'
+    keyfile  = 'resources/aws/aws_infrastructor_ci'
+    usePublicIp = true
+    // all hosts with tag "managed = true" will be added to inventory.
+    tags = [managed: 'true']
+  }.setup {
+    nodes(tags: {'db=true'}) {
+      shell "docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest"
+    }
+    // supposing that we have 2 instances with tag "web=true" and we want to setup them in parallel
+    nodes(tags: {'web=true'}, parallel: 2) {
+      shell "docker run -p 8080:8080 tomcat:latest"
+    }
+  }
+```
+So we can run the script above:
+```
+infrastructor run -f setup.groovy \
+ -v AWS_ACCESS_KEY_ID="your AWS access key here" \
+ -v AWS_SECRET_KEY=|"your AWS access secret key here" \
+ -v AWS_REGION="your AWS region here" \
+ -v MYSQL_ROOT_PASSWORD="mysql root password here"
+```
+
+The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed state of the EC2 instances (create/remove/update) please take a look at Managed Aws Inventory.
+
 ### Managed Aws Inventory
