@@ -125,7 +125,7 @@ inlineDockerInventory {
 Aws Inventory allows you to define a set of running AWS nodes to be managed with the Infrastructor.
 It is possible to group existing nodes and run provisioning for them.
 
-1. Define which instances a part of an inventory as well as how to establish an SSH connection to them:
+1. Define which instances are part of an inventory as well as how to establish an SSH connection to them:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -174,7 +174,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     }
   }
 ```
-All examples above use tag "managed = true" as a sign that EC2 instance is a part of inventory. If instances has more than just one tag, we can use it to group instances and apply specific setup for each group:
+All examples above use tag "managed = true" as a sign that the EC2 instance is a part of inventory. If instances have more than just one tag, we can group them and apply specific setup for each group:
 
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
