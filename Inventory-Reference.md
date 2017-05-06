@@ -83,6 +83,44 @@ inlineInventory {
 ```
 
 ### Inline Docker Inventory
+Inline docker inventory can be useful for a testing purpose. It provides very simple functionality:
+- start a set of docker containers before running setup logic
+- remove all started containers after running setup logic
+
+Example:
+```groovy
+inlineDockerInventory {
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'root', monitoring: true]
+    username = 'root'
+    keyfile = 'resources/itest.pem'
+  }
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'devops', 'db': 'true']
+    username = 'devops'
+    password = 'devops'
+  }
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'devops', 'web': 'true']
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes(tags: {'monitoring:true'}) {
+    // run provisioning here
+  }
+  nodes(tags: {'as:devops' && 'db:true'}) {
+    // run provisioning here
+  }
+  nodes(tags: {'as:devops' && 'web:true'}) {
+    // run provisioning here
+  }
+}
+```
+
 ### Aws Inventory
 Aws Inventory allows you to define a set of running AWS nodes to be managed with the Infrastructor.
 It is possible to group existing nodes and run provisioning for them.
@@ -146,11 +184,11 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // all hosts with tag "managed = true" will be added to inventory.
     tags = [managed: 'true']
   }.setup {
-    nodes(tags: {'db=true'}) {
+    nodes(tags: {'db:true'}) {
       shell "docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest"
     }
     // supposing that we have 2 instances with tag "web=true" and we want to setup them in parallel
-    nodes(tags: {'web=true'}, parallel: 2) {
+    nodes(tags: {'web:true'}, parallel: 2) {
       shell "docker run -p 8080:8080 tomcat:latest"
     }
   }
