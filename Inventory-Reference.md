@@ -87,7 +87,7 @@ Inline docker inventory can be useful for a testing purpose. It provides very si
 - start a set of docker containers before running setup logic
 - remove all started containers after running setup logic
 
-Example:
+#### Examples
 ```groovy
 inlineDockerInventory {
   node {
