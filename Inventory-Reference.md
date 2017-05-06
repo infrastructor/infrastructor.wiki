@@ -136,7 +136,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // setup logic will be here
   }
 ```
-2. Let print all nodes from the inventory:
+2. Let's print all nodes from the inventory:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -158,7 +158,7 @@ infrastructor run -f setup.groovy \
  -v AWS_REGION="your AWS region here"
 ```
 
-Lets install some packages using apt:
+Let's install some packages using apt:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
