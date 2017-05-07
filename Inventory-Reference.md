@@ -264,6 +264,7 @@ Infrastructor automatically maps EC2 instance tags to Node tags:
 | keyname      | aws:keyname      |
 | publicIp     | aws:publicip     |
 | privateIp    | aws:privateip    |
+
 Plus some special tags:
 * aws:state:created - if instance has been created during this setup
 * aws:state:removed - if instance is going to be terminated after this setup
