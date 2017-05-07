@@ -136,7 +136,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // setup logic will be here
   }
 ```
-2. Let print all nodes from the inventory:
+2. Let's print all nodes from the inventory:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -205,3 +205,88 @@ infrastructor run -f setup.groovy \
 The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed state of the EC2 instances (create/remove/update) please take a look at Managed Aws Inventory.
 
 ### Managed Aws Inventory
+
+With Managed Aws Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant one will be removed.
+
+Let's define a managed inventory with a single instance:
+```groovy
+managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+  managedZone(tags: [managed: true]) {
+    ec2 {
+      name = 'my-ec2-instance'
+      imageId = 'ami-XXXXXXXX'
+      instanceType = 't2.micro'
+      subnetId = 'subnet-XXXXXXXX'
+      keyName = 'my_existing_key'
+      securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
+
+      username = "ubuntu"
+      keyfile = "keyfile/path/my_existing_key"
+      usePublicIp = true
+    }
+  }
+}.setup {
+  nodes(tags: {'aws:state:removed' && 'aws:name:name:my-ec2-instance'}) {
+    // this part will be run if my-ec2-instance is going to be terminated
+    // this could be useful if we want to migrate services from one node to another
+    // for example, we can backup and fetch some data here
+  }
+
+  nodes(tags: {'aws:state:created' && 'aws:name:name:my-ec2-instance'}) {
+    // this part will be run if my-ec2-instance is going to be created
+    // In case of service migration we can search for a backup created on a previous step
+    // and then apply the backup for a new node provisioning
+  }
+
+  nodes(tags: {'aws:state:updated' && 'aws:name:name:my-ec2-instance'}) {
+    // in this case changes which do not require instance termination have been detected,
+    // e.g. tags or security groups changes
+  }
+}
+```
+In the example above _managedZone_ defines which instances a part of a managed set: each EC2 instance in the region with tag "managed=true" considered as a part of managed set. The target state of the managed set is also defined: only one instance (my-ec2-instance) must exist. If during execution of the script _my-ec2-instance_ does not exist it will be created. If any other instances already exist they will be terminated.
+In general a sequence of actions is:
+1. Find all existing EC2 instance in the specified region with specified tags.
+2. Compare current and target sets to determine which instance to create, terminate, update or don't touch.
+3. Create new instances
+4. Update instances
+5. Run provisioning
+6. Terminate instances
+
+#### Tags processing
+Infrastructor automatically maps EC2 instance tags to Node tags:
+
+| EC2 Property | Node Tag         |
+| ------------ | ---------------- |
+| imageId      | aws:imageid      |
+| subnetId     | aws:subnetid     |
+| instanceType | aws:instancetype |
+| keyname      | aws:keyname      |
+| publicIp     | aws:publicip     |
+| privateIp    | aws:privateip    |
+Plus some special tags:
+* aws:state:created - if instance has been created during this setup
+* aws:state:removed - if instance is going to be terminated after this setup
+* aws:state:updated - if instance has been updated during this setup
+
+All tags specified in ec2 {} declaration will be added to Node as is:
+```groovy
+managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+  managedZone(tags: [managed: true]) {
+    ec2 {
+      name = 'my-ec2-instance'
+      imageId = 'ami-XXXXXXXX'
+      instanceType = 't2.micro'
+      subnetId = 'subnet-XXXXXXXX'
+      keyName = 'my_existing_key'
+      securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
+
+      username = "ubuntu"
+      keyfile = "keyfile/path/my_existing_key"
+      usePublicIp = true
+
+      tags = [web: true, priority: 1]
+    }
+  }
+}.setup {}
+```
