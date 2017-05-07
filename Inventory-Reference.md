@@ -158,7 +158,7 @@ infrastructor run -f setup.groovy \
  -v AWS_REGION="your AWS region here"
 ```
 
-Lets install some packages using apt:
+Let's install some packages using apt:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
