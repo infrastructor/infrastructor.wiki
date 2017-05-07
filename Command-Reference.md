@@ -1,4 +1,4 @@
-### directory
+## directory
 Create a new directory.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -8,7 +8,8 @@ Create a new directory.
 | owner | String | yes | empty | set owner of the directory |
 | group | String | yes | empty | set group of the directory |
 | mode | String | yes | empty  | mode of the directory  |
-#### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -29,7 +30,8 @@ inlineInventory {
   }
 }
 ```
-### fetch
+
+## fetch
 Fetch a file from remote node.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -37,7 +39,8 @@ Fetch a file from remote node.
 | sudo | boolean | yes | false | run command with sudo |
 | source | boolean | no | empty | file to fetch |
 | target | boolean | no | empty | destination file name |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -53,7 +56,7 @@ inlineInventory {
 }
 ```
 
-### file
+## file
 Create a file with a specific content.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -64,7 +67,8 @@ Create a file with a specific content.
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -86,7 +90,8 @@ inlineInventory {
   }
 }
 ```
-### upload
+
+## upload
 Upload a file to a host.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -97,7 +102,8 @@ Upload a file to a host.
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -119,7 +125,8 @@ inlineInventory {
   }
 }
 ```
-### group
+
+## group
 Create a group.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -127,7 +134,8 @@ Create a group.
 | sudo | boolean | yes | false | run command with sudo |
 | name | String | no | empty | group name |
 | gid | Integer | yes | empty | group id |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -147,7 +155,8 @@ inlineInventory {
   }
 }
 ```
-### insertBlock
+
+## insertBlock
 Insert a block of text into a file
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -159,7 +168,8 @@ Insert a block of text into a file
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -181,7 +191,8 @@ inlineInventory {
   }
 }
 ```
-### replace
+
+## replace
 Replace a text block in a file using regexp
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -194,7 +205,8 @@ Replace a text block in a file using regexp
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
-##### Examples
+
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -229,7 +241,8 @@ inlineInventory {
   }
 }
 ```
-### shell
+
+## shell
 Run a shell command.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -237,7 +250,7 @@ Run a shell command.
 | sudo | boolean | yes | false | run command with sudo |
 | command | String | no | false | a command to run |
 
-##### Examples
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -261,7 +274,7 @@ inlineInventory {
 }
 ```
 
-### template
+## template
 Create a text file based on given template.
 groovy.text.SimpleTemplateEngine is used for template processing.
 
@@ -275,7 +288,7 @@ groovy.text.SimpleTemplateEngine is used for template processing.
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
 
-##### Examples
+##### examples
 mytemplate.txt:
 ```
 database.host=${databaseHost}
@@ -312,7 +325,7 @@ database.host=mydbhost
 database.host=3306
 ```
 
-### user
+## user
 Create a user.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -323,7 +336,7 @@ Create a user.
 | shell | String  | yes | empty | user's  shell |
 | home  | String  | yes | empty | user's home directory |
 
-##### Examples
+##### examples
 ```groovy
 inlineInventory {
   node {
@@ -339,7 +352,7 @@ inlineInventory {
 }
 ```
 
-### waitForPort
+## waitForPort
 Wait for a node's port is accepting connections.
 
 | Attribute | Type | Optional | Default Value | Description |
@@ -348,7 +361,7 @@ Wait for a node's port is accepting connections.
 | deplay    | Integer | yes | 1000  | delay between attempts (ms) |
 | attempts  | Integer | yes | 3     | amount of attempts |
 
-##### Examples
+##### examples
 ```groovy
 inlineInventory {
   node {
