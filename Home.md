@@ -1,4 +1,4 @@
-# Welcome to the infrastructor wiki!
+# Welcome to the Infrastructor wiki!
 
 Attention: A comprehensive documentation is still in progress and will be available soon.
 
