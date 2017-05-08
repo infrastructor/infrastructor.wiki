@@ -8,7 +8,7 @@ Infrastructor is a simple utility to manage and automate setup procedures of you
 ## 5 minutes tutorial
 Download the latest stable release of Infrastructor. Unpack the archive and add the 'bin' directory to the PATH environment variable. Then run a docker container with an sshd service pre-configured:
 ```
-docker run -d -p 10022:22 --name infrastructor-test infrastructor/ssd:latest
+docker run -d -p 10022:22 --name infrastructor-test infrastructor/ubuntu-sshd:latest
 ```  
 > There is no requirement to run the docker container above. You can use any node you have to test how Infrastructor works.
 
