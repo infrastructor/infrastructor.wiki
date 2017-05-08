@@ -28,14 +28,14 @@ A node can have following attributes:
 
 | Attribute | Type | Optional | Default Value | Description |
 | -------------- | ------ | -------- | ------------- | ---------------- |
-| id | String | yes | empty string | define a node id |
-| host | String | no | empty string | host IP or host name |
+| id | String | yes | empty | define a node id |
+| host | String | no | empty | host IP or host name |
 | port | Integer | yes | 22 | ssh port to connect to |
-| username | String | no | empty string | SSH user name |
-| password | String | yes | empty string | SSH password |
-| keyfile | String | yes | empty string | path to SSH private key file |
-| tags | Map | yes | empty map | a map of tags (key/value pairs) to group nodes by |
-| metadata | Map | yes | empty map | any metadata to associate with the node |
+| username | String | no | empty | SSH user name |
+| password | String | yes | empty | SSH password |
+| keyfile | String | yes | empty | path to SSH private key file |
+| tags | Map | yes | empty | a map of tags (key/value pairs) to group nodes by |
+| metadata | Map | yes | empty | any metadata to associate with the node |
 #### Examples
 ##### example 1
 Define an inline inventory with 2 nodes and a simple setup script:
