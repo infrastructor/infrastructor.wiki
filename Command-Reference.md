@@ -117,7 +117,7 @@ inlineInventory {
     upload {
       sudo = true
       target = '/etc/myservice/config.conf'
-      source = 'configs/config.conf' // relative path can be also used
+      source = 'configs/config.conf' // a relative path can also be used
       owner = 'devops'
       group = 'devops'
       mode = '600'
