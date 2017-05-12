@@ -242,7 +242,7 @@ inlineInventory {
 }
 ```
 
-## replaceLine
+## replaceLine (not yet released)
 Replace a line in a text file regexp
 
 | Attribute | Type | Optional | Default Value | Description |
