@@ -242,13 +242,49 @@ inlineInventory {
 }
 ```
 
+## replaceLine
+Replace a line in a text file regexp
+
+| Attribute | Type | Optional | Default Value | Description |
+| --------- | ---- | -------- | ------------- | ----------- |
+| sudo   | boolean | yes | false | run command with sudo |
+| target | String  | no  | empty | target file path |
+| regexp | String  | no  | empty | a regular expression to search a block to replace |
+| line   | String  | yes | empty | a replacement content |
+| owner  | String  | yes | empty | set owner of the file |
+| group  | String  | yes | empty | set group of the file |
+| mode   | String  | yes | empty | mode of the file |
+
+##### examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    replaceLine {
+      target  = '/etc/myservice/myservice.conf'
+      regexp  = /^line 2/
+      line    = "new line"
+      owner   = 'myservice'
+      group   = 'myservice'
+      mode    = '600'
+    }
+  }
+}
+```
+
 ## shell
 Run a shell command.
 
 | Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| command | String | no | false | a command to run |
+| --------- | ---- | -------- | ------------- | ----------- |
+| sudo      | boolean | yes | false | run command with sudo |
+| command   | String  | no  | false | a command to run |
 
 ##### examples
 ```groovy
