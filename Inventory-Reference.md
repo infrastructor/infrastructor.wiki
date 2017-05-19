@@ -253,6 +253,17 @@ In general a sequence of actions is:
 5. Run provisioning
 6. Terminate instances
 
+#### managedZone
+
+| Attribute    | Type             | Description |
+| ------------ | ---------------- | ----------- |
+| parallel     | Integer          | The number of threads to use to modify an inventory |
+| tags         | Map              | A set of tags to identify managed nodes             |
+
+
+#### ec2
+
+
 #### Tags processing
 Infrastructor automatically maps EC2 instance tags to Node tags:
 
