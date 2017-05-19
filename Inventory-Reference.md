@@ -226,19 +226,19 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     }
   }
 }.setup {
-  nodes(tags: {'aws:state:removed' && 'aws:name:name:my-ec2-instance'}) {
+  nodes(tags: {'aws:state:removed' && 'aws:name:my-ec2-instance'}) {
     // this part will be run if my-ec2-instance is going to be terminated
     // this could be useful if we want to migrate services from one node to another
     // for example, we can backup and fetch some data here
   }
 
-  nodes(tags: {'aws:state:created' && 'aws:name:name:my-ec2-instance'}) {
+  nodes(tags: {'aws:state:created' && 'aws:name:my-ec2-instance'}) {
     // this part will be run if my-ec2-instance is going to be created
     // In case of service migration we can search for a backup created on a previous step
     // and then apply the backup for a new node provisioning
   }
 
-  nodes(tags: {'aws:state:updated' && 'aws:name:name:my-ec2-instance'}) {
+  nodes(tags: {'aws:state:updated' && 'aws:name:my-ec2-instance'}) {
     // in this case changes which do not require instance termination have been detected,
     // e.g. tags or security groups changes
   }
