@@ -10,7 +10,7 @@ Options
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | a file to run | 
-| -v, -V, --variables | a variable (key=value) to pass to a script | 
+| -v, -V, --variable | a variable (key=value) to pass to a script | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 Example:
