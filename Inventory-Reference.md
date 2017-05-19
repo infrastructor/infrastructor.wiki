@@ -260,11 +260,25 @@ In general a sequence of actions is:
 | parallel     | Integer          | The number of threads to use to modify an inventory |
 | tags         | Map              | A set of tags to identify managed nodes             |
 
-
 #### ec2
 
+| Attribute        | Type             | Description |
+| ---------------- | ---------------- | ----------- |
+| name             | Integer          | The number of threads to use to modify an inventory |
+| imageId          | Map              | A set of tags to identify managed nodes             |
+| instanceType     | String           | EC2 instance type (e.g. t2.micro)                   |
+| subnetId         | String           | EC2 subnet Id                                       |
+| keyName          | String           | EC2 keyname                                         |    
+| securityGroupIds | Set              | A set of security groups for an instance            |
+| tags             | Map              | Additional tags to associate with an instance       |
+| username         | String           | SSH username                                        |
+| keyfile          | String           | SSH private key file                                |
+| port             | Integer          | SSH port                                            | 
+| metadata         | Map              | any additional data to associate with an instance   |
+| usePublicIp      | Boolean          | indicate which IP to use to connect to an instance  |
+| privateIp        | String           | a private ip for an instance                        |        
 
-#### Tags processing
+#### tags processing
 Infrastructor automatically maps EC2 instance tags to Node tags:
 
 | EC2 Property | Node Tag         |
