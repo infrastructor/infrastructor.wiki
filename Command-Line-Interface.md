@@ -30,7 +30,7 @@ Encrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to encrypt | 
-| -p, --password | request an encryption password | 
+| -p, --password | activate an encryption password request | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
@@ -47,7 +47,7 @@ Decrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to decrypt | 
-| -p, --password | request a decryption password | 
+| -p, --password | activate a decryption password request | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
