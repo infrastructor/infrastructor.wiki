@@ -30,13 +30,13 @@ Encrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to encrypt | 
-| -p, --password | an encryption key | 
+| -p, --password | request an encryption password | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 #### Example:
 ```
-infrastructor encrypt -f service.properties -p secret
+infrastructor encrypt -f service.properties -p
 ```
 
 ### > infrastructor decrypt
@@ -47,11 +47,11 @@ Decrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to decrypt | 
-| -p, --password | a decryption key | 
+| -p, --password | request a decryption password | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 #### Example:
 ```
-infrastructor decrypt -f service.properties -p secret
+infrastructor decrypt -f service.properties -p
 ```
