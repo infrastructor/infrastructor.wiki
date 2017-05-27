@@ -99,6 +99,7 @@ Upload a file to a host.
 | sudo | boolean | yes | false | run command with sudo |
 | source | String | no | empty | source file path |
 | target | String | no | empty | target file path |
+| decryptionKey | String | no | empty | decryption key if the file was encrypted |
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
 | mode | String | yes | empty  | mode of the file |
@@ -319,6 +320,8 @@ groovy.text.SimpleTemplateEngine is used for template processing.
 | sudo | boolean | yes | false | run command with sudo |
 | source | String | no | empty | path to template file |
 | bindings | Map | yes | empty | a map of properties to substitute with |
+| decryptionKey | String | no | empty | decryption key if the template was encrypted |
+| decryptionMode | String | no | PART | decryption mode: FULL or PART |  
 | target | String | no | empty | target file path |
 | owner | String | yes | empty | set owner of the file |
 | group | String | yes | empty | set group of the file |
