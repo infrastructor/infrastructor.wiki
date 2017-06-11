@@ -317,3 +317,35 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   }
 }.setup {}
 ```
+### route53 
+Managed AWS inventory provides basic support for domain records management with AWS Route53 service.
+
+```groovy
+managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
+  ec2(tags: [managed: true]) {
+    node {
+      name = 'my-ec2-instance'
+      imageId = 'ami-XXXXXXXX'
+      instanceType = 't2.micro'
+      subnetId = 'subnet-XXXXXXXX'
+      keyName = 'my_existing_key'
+      securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
+
+      username = "ubuntu"
+      keyfile = "keyfile/path/my_existing_key"
+      usePublicIp = true
+
+      tags = ['front-server': true]
+    }
+  }
+
+  route53(hostedZoneId: 'ZZZZZZZZZZZZZZ') {
+    recordSet(type: 'A', name: 'myservice.mydomain.io') {
+      ttl = 600
+      resources = {'front-server:true'}
+      usePublicIp = true
+    }
+  }
+}.setup {}
+```
+In the example above a single EC2 instance will be created first. After that Infrastructor will search for instances match {'front-server:true'} criteria and create an A-type DNS record using their public IP addresses. In case no instance have been found using the criteria specified, but there is a pre-existing DNS record - the record will be deleted.
