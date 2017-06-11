@@ -206,13 +206,13 @@ The Aws Inventory is a read-only inventory: it does not create or remove EC2 ins
 
 ### Managed Aws Inventory
 
-With Managed Aws Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant one will be removed.
+With Managed Aws Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
 
-Let's define a managed inventory with a single instance:
+Let's define a managed inventory with a single EC2 instance:
 ```groovy
 managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-  managedZone(tags: [managed: true]) {
-    ec2 {
+  ec2(tags: [managed: true]) {
+    node {
       name = 'my-ec2-instance'
       imageId = 'ami-XXXXXXXX'
       instanceType = 't2.micro'
@@ -244,7 +244,7 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   }
 }
 ```
-In the example above _managedZone_ defines which instances a part of a managed set: each EC2 instance in the region with tag "managed=true" considered as a part of managed set. The target state of the managed set is also defined: only one instance (my-ec2-instance) must exist. If during execution of the script _my-ec2-instance_ does not exist it will be created. If any other instances already exist they will be terminated.
+In the example above _ec2_ defines which instances a part of a managed set: each EC2 instance in the region with tag "managed=true" considered as a part of managed set. The target state of the managed set is also defined: only one instance (my-ec2-instance) must exist. If during execution of the script _my-ec2-instance_ does not exist it will be created. If any other instances already exist they will be terminated.
 In general a sequence of actions is:
 1. Find all existing EC2 instance in the specified region with specified tags.
 2. Compare current and target sets to determine which instance to create, terminate, update or don't touch.
@@ -253,14 +253,14 @@ In general a sequence of actions is:
 5. Run provisioning
 6. Terminate instances
 
-#### managedZone
+#### ec2
 
 | Attribute    | Type             | Description |
 | ------------ | ---------------- | ----------- |
 | parallel     | Integer          | The number of threads to use to modify an inventory |
 | tags         | Map              | A set of tags to identify managed nodes             |
 
-#### ec2
+#### node
 
 | Attribute        | Type             | Description |
 | ---------------- | ---------------- | ----------- |
@@ -299,8 +299,8 @@ Plus some special tags:
 All tags specified in ec2 {} declaration will be added to Node as is:
 ```groovy
 managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-  managedZone(tags: [managed: true]) {
-    ec2 {
+  ec2(tags: [managed: true]) {
+    node {
       name = 'my-ec2-instance'
       imageId = 'ami-XXXXXXXX'
       instanceType = 't2.micro'
