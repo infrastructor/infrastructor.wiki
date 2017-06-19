@@ -71,7 +71,7 @@ There are 2 actions which currently support encrypted files:
 - upload - only FULLy encrypted files are supported
 - template - both types (FULL, PART) of encryption is supported
 
-**upload** action example:
+An example of the **upload** action:
 ```groovy
 inlineInventory {
    // some nodes declaration here
@@ -87,7 +87,7 @@ inlineInventory {
 }
 ```
 
-**template** action example:
+An example of the **template** action:
 ```groovy
 inlineInventory {
    // some nodes declaration here
