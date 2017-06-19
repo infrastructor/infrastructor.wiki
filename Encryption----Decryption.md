@@ -80,7 +80,8 @@ inlineInventory {
       upload {
          source = 'resources/encrypted.properties'
          target = '/etc/myservice.conf'
-         decryptionKey = DECRYPTION_KEY // assuming that a secret is provided with CLI (-v DECRYPTION_KEY="...")
+         // assuming a secret is provided with CLI (-v DECRYPTION_KEY="...")
+         decryptionKey = DECRYPTION_KEY 
       }  
    }
 }
@@ -96,7 +97,8 @@ inlineInventory {
          source = 'resources/encrypted.properties'
          target = '/etc/myservice.conf'
          bindings = [:] // additional properties here
-         decryptionKey = DECRYPTION_KEY // assuming that a secret is provided with CLI (-v DECRYPTION_KEY="...")
+         // assuming a secret is provided with CLI (-v DECRYPTION_KEY="...")
+         decryptionKey = DECRYPTION_KEY 
          decryptionMode = PART // or FULL
       }  
    }
