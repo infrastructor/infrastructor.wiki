@@ -74,7 +74,7 @@ There are 2 actions which currently support encrypted files:
 **upload** action example:
 ```groovy
 inlineInventory {
-   ...
+   // some nodes declaration here
 }.setup {
    nodes {
       upload {
@@ -89,7 +89,7 @@ inlineInventory {
 **template** action example:
 ```groovy
 inlineInventory {
-   ...
+   // some nodes declaration here
 }.setup {
    nodes {
       template {
