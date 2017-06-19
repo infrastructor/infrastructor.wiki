@@ -54,7 +54,7 @@ Then encrypt the file with a password (let's use 'secret' as an example):
 Encryption password: 
 ```
 
-As result the myservice.properties file will be replaced with partially encrypted one:
+As result the myservice.properties file will be replaced with a partially encrypted one:
 ```
 db.user=myservice
 db.password=${decrypt('2M8KHqKY78X4MuDq8JX8Gw==')}
@@ -67,8 +67,8 @@ Decryption password:
 ```
 
 ### Encryption supported actions
-There are 2 actions which currenlty support encrypted files:
-- upload - only FULLy encrypted files supported
+There are 2 actions which currently support encrypted files:
+- upload - only FULLy encrypted files are supported
 - template - both types (FULL, PART) of encryption is supported
 
 **upload** action example:
