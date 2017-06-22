@@ -211,7 +211,7 @@ With Managed Aws Inventory you just need to define a target inventory state: all
 Let's define a managed inventory with a single EC2 instance:
 ```groovy
 managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-  ec2(tags: [managed: true]) {
+  ec2(tags: [managed: true], username: 'ubuntu', keyfile: 'ssh/private.key') {
     node {
       name = 'my-ec2-instance'
       imageId = 'ami-XXXXXXXX'
@@ -219,9 +219,6 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       subnetId = 'subnet-XXXXXXXX'
       keyName = 'my_existing_key'
       securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
-
-      username = "ubuntu"
-      keyfile = "keyfile/path/my_existing_key"
       usePublicIp = true
     }
   }
@@ -230,6 +227,9 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // this part will be run if my-ec2-instance is going to be terminated
     // this could be useful if we want to migrate services from one node to another
     // for example, we can backup and fetch some data here
+    // since removed instances are not part of the inventory definition, there is no way to define
+    // a node specific username, keyfile and usePublicIp properties. The default properties from ec2
+    // definition will be used.   
   }
 
   nodes(tags: {'aws:state:created' && 'aws:name:my-ec2-instance'}) {
@@ -259,6 +259,9 @@ In general a sequence of actions is:
 | ------------ | ---------------- | ----------- |
 | parallel     | Integer          | The number of threads to use to modify an inventory |
 | tags         | Map              | A set of tags to identify managed nodes             |
+| username     | Map              | A default value for node's username property        |
+| keyfile      | Map              | A default value for node's keyfile property         |
+| usePublicIp  | Map              | A default value for node's usePublicIp property     |
 
 #### node
 
@@ -296,10 +299,10 @@ Plus some special tags:
 * aws:state:removed - if instance is going to be terminated after this setup
 * aws:state:updated - if instance has been updated during this setup
 
-All tags specified in ec2 {} declaration will be added to Node as is:
+All tags specified in ec2 {} declaration will be added to Node as is. You can also define a default _username_ and _keyfile_ for all nodes. The default username and keyfile are also used to connect to instances which are going to be terminated and have no definition. If you want to define node specific username and keyfile you can do it in the node definition section:
 ```groovy
 managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-  ec2(tags: [managed: true]) {
+  ec2(tags: [managed: true], username: 'ubuntu', keyfile: 'ssh/private.key') {
     node {
       name = 'my-ec2-instance'
       imageId = 'ami-XXXXXXXX'
@@ -307,11 +310,6 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       subnetId = 'subnet-XXXXXXXX'
       keyName = 'my_existing_key'
       securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
-
-      username = "ubuntu"
-      keyfile = "keyfile/path/my_existing_key"
-      usePublicIp = true
-
       tags = [web: true, priority: 1]
     }
   }
