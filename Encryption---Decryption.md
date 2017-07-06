@@ -10,26 +10,26 @@ Infrastructor utilize AES algorithm (128 bits key) + Base64 encoding.
 To encrypt a file (binary or text one) Infrastructor CLI can be used:
 
 ```shell
-> infrastructor encrypt --file mysecrets.property --mode FULL --password
+> infrastructor encrypt --file mysecrets.property --mode FULL
 Encryption password: 
 ```
 An encryption password will be asked. After execution mysecrets.property will be replaced with an encrypted one.
 
 A short parameters form can also be used:
 ```shell 
-> infrastructor encrypt -f mysecrets.property -p
+> infrastructor encrypt -f mysecrets.property
 Encryption password:
 ```
 FULL mode is default one. See [command line interface reference](https://github.com/infrastructor/infrastructor/wiki/Command-Line-Interface) for more details.
 
 To decrypt a file back:
 ```shell
-> infrastructor decrypt --file mysecrets.property --mode FULL --password
+> infrastructor decrypt --file mysecrets.property --mode FULL
 Decryption password: 
 ```
 A short parameters form can also be used:
 ```shell
-> infrastructor decrypt -f mysecrets.property -p
+> infrastructor decrypt -f mysecrets.property
 Decryption password: 
 ```
 
@@ -50,7 +50,7 @@ dd.password=${encrypt('myservicesecret')}
 
 Then encrypt the file with a password (let's use 'secret' as an example):
 ```shell
-> infrastructor encrypt -f myservice.properties -m PART -p
+> infrastructor encrypt -f myservice.properties -m PART
 Encryption password: 
 ```
 
@@ -62,7 +62,7 @@ db.password=${decrypt('2M8KHqKY78X4MuDq8JX8Gw==')}
 
 To decrypt it back:
 ```shell
-> infrastructor decrypt -f myservice.properties -m PART -p
+> infrastructor decrypt -f myservice.properties -m PART
 Decryption password:
 ```
 
