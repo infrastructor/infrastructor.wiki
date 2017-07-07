@@ -27,7 +27,7 @@ info 'updating hostnames'
 file {
  sudo = true
  target = "/etc/hostname"
- content = hostname
+ content = hostname // 'hostname' property will be provided with apply:bindings
  owner = 'root'
  group = 'root'
  node = '0644'
