@@ -1,15 +1,19 @@
-List of currently implemented actions:
+* [apply](#apply)
 * [directory](#directory)
 * [fetch](#fetch)
 * [file](#file)
 * [upload](#upload)
 * [group](#group)
+* [input](#input)
 * [insertBlock](#insertblock)
 * [replaceLine](#replaceline)
 * [shell](#shell)
 * [template](#template)
 * [user](#user)
 * [waitForPort](#waitforport)
+
+## apply
+documentation will be added soon
 
 ## directory
 Create a new directory.
@@ -169,6 +173,9 @@ inlineInventory {
   }
 }
 ```
+
+## input
+documentation will be added soon
 
 ## insertBlock
 Insert a block of text into a file
