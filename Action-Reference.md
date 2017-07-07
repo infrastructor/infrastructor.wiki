@@ -9,7 +9,7 @@ List of currently implemented actions:
 * [shell](#shell)
 * [template](#template)
 * [user](#user)
-* [waitForPort](#waitForPort)
+* [waitForPort](./#waitForPort)
 
 ## directory
 Create a new directory.
