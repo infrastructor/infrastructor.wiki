@@ -1,4 +1,10 @@
 # Command Line Interface
+List of currently implemented commands:
+* [help](#help)
+* [version](#version)
+* [run](#run)
+* [encrypt](#encrypt)
+* [decrypt](#decrypt)
 
 ## help
 #### Description:
