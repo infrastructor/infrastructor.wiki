@@ -44,14 +44,16 @@ inlineInventory {
     node host: 'mywebhost', username: 'devops', keyfile: 'path/to/private.key', tags: [web: true]
     node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
   }.setup {
-    nodes(parallel: 2) { // run on all nodes
+    nodes(name: 'install common packages', parallel: 2) { // run on all nodes
       shell sudo: true, command: 'apt update'
       shell 'sudo apt install docker.io'
     }
-    nodes(tags: {'db:true'}) {
+    nodes(name: 'run a mysql docker container', tags: {'db:true'}) {
+      // run on nodes where 'db:true' tag exists
       shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest'
     }
-    nodes(tags: {'db:true'}) {
+    nodes(name: 'run a tomcat docker container', tags: {'web:true'}) {
+      // run on nodes where 'web:true' tag exists
       shell 'docker run -p 8080:8080 tomcat:latest'
     }
   }
