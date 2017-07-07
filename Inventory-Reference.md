@@ -263,18 +263,18 @@ In general a sequence of actions is:
 
 #### ec2
 
-| Attribute    | Type             | Description |
-| ------------ | ---------------- | ----------- |
+| Attribute    | Type             | Description                                         |
+| ------------ | ---------------- | --------------------------------------------------- |
 | parallel     | Integer          | The number of threads to use to modify an inventory |
 | tags         | Map              | A set of tags to identify managed nodes             |
 | username     | Map              | A default value for node's username property        |
 | keyfile      | Map              | A default value for node's keyfile property         |
-| usePublicIp  | Map              | A default value for node's usePublicIp property     |
+| usePublicIp  | Map              | indicate which IP to use to connect to an instance  |
 
 #### node
 
-| Attribute        | Type             | Description |
-| ---------------- | ---------------- | ----------- |
+| Attribute        | Type             | Description                                         |
+| ---------------- | ---------------- | --------------------------------------------------- |
 | name             | Integer          | The number of threads to use to modify an inventory |
 | imageId          | Map              | A set of tags to identify managed nodes             |
 | instanceType     | String           | EC2 instance type (e.g. t2.micro)                   |
@@ -286,7 +286,7 @@ In general a sequence of actions is:
 | keyfile          | String           | SSH private key file                                |
 | port             | Integer          | SSH port                                            | 
 | metadata         | Map              | any additional data to associate with an instance   |
-| usePublicIp      | Boolean          | indicate which IP to use to connect to an instance  |
+| usePublicIp      | Boolean          |   |
 | privateIp        | String           | a private ip for an instance                        |        
 
 #### tags processing
@@ -336,11 +336,8 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       subnetId = 'subnet-XXXXXXXX'
       keyName = 'my_existing_key'
       securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
-
       username = "ubuntu"
       keyfile = "keyfile/path/my_existing_key"
-      usePublicIp = true
-
       tags = ['front-server': true]
     }
   }
