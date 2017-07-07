@@ -1,11 +1,26 @@
 # Command Line Interface
 
-### > infrastructor help
+## help
+#### Description:
 Print usage information
+#### Example:
+```
+infrastructor help
+```
+***
 
-### > infrastructor run
+## version
+#### Description:
+Print current version
+#### Example:
+```
+infrastructor version
+```
+***
+
+## run
+#### Description:
 Run a specified provisioning script
-
 #### Options:
 
 | Name | Description |
@@ -18,11 +33,10 @@ Run a specified provisioning script
 ```
 infrastructor run -f mysetup.groovy --log 3 -v ARG_X=VALUE_X -v ARG_Y=VALUE_Y
 ```
+***
 
-### > infrastructor version
-Print current version
-
-### > infrastructor encrypt
+## encrypt
+#### Description:
 Encrypt specified files using AES cipher + Base64 encoding
 
 #### Options:
@@ -30,16 +44,16 @@ Encrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to encrypt | 
-| -p, --password | activate an encryption password request | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 #### Example:
 ```
-infrastructor encrypt -f service.properties -p
+infrastructor encrypt -f service.properties
 ```
-
-### > infrastructor decrypt
+***
+## decrypt
+#### Description:
 Decrypt specified files using AES cipher + Base64 encoding
 
 #### Options:
@@ -47,11 +61,10 @@ Decrypt specified files using AES cipher + Base64 encoding
 | Name | Description |
 | ---- | ----------- |
 | -f, --file | file or directory to decrypt | 
-| -p, --password | activate a decryption password request | 
 | -m, --mode | decryption mode: FULL or PART. default: FULL | 
 | -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 #### Example:
 ```
-infrastructor decrypt -f service.properties -p
+infrastructor decrypt -f service.properties
 ```
