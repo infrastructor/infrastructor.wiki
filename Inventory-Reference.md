@@ -1,3 +1,9 @@
+List of implemented inventories:
+* [Inline Inventory](#inline-inventory) 
+* [Inline Docker Inventory](#inline-docker-inventory)
+* [Aws Inventory](#aws-inventory)
+* [Managed Aws Inventory](#managed-aws-inventory)
+
 ### Inline Inventory
 Inline Inventory defines a set of node to setup within the same file where setup scenario is defined:
 ```groovy
