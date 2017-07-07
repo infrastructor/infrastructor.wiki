@@ -13,7 +13,44 @@
 * [waitForPort](#waitforport)
 
 ## apply
-documentation will be added soon
+Execute an external script
+
+| Attribute | Type   | Optional | Default Value | Description           |
+| --------- | ------ | -------- | ------------- | --------------------- |
+| file      | String | no       | false         | run command with sudo |
+| bindings  | Map    | yes      | empty         | a map of properties to pass to external script |
+
+##### examples
+update_hostname.groovy:
+```groovy
+info 'updating hostnames'
+file {
+ sudo = true
+ target = "/etc/hostname"
+ content = hostname
+ owner = 'root'
+ group = 'root'
+ node = '0644'
+}
+```
+'apply' action usage: 
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    apply {
+      file = 'update_hostname.groovy'
+      bindings = [hostname: 'myservice']
+    }
+  }
+}
+```
 
 ## directory
 Create a new directory.
