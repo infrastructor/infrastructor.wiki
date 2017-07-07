@@ -286,7 +286,6 @@ In general a sequence of actions is:
 | keyfile          | String           | SSH private key file                                |
 | port             | Integer          | SSH port                                            | 
 | metadata         | Map              | any additional data to associate with an instance   |
-| usePublicIp      | Boolean          |   |
 | privateIp        | String           | a private ip for an instance                        |        
 
 #### tags processing
