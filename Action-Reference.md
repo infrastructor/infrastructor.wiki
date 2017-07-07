@@ -1,3 +1,16 @@
+List of currently implemented actions:
+* [directory](#directory)
+* [fetch](#fetch)
+* [file](#file)
+* [upload](#upload)
+* [group](#group)
+* [insertBlock](#insertBlock)
+* [replaceLine](#replaceLine)
+* [shell](#shell)
+* [template](#template)
+* [user](#user)
+* [waitForPort](#waitForPort)
+
 ## directory
 Create a new directory.
 
@@ -243,7 +256,7 @@ inlineInventory {
 }
 ```
 
-## replaceLine (not yet released)
+## replaceLine
 Replace a line in a text file regexp
 
 | Attribute | Type | Optional | Default Value | Description |
