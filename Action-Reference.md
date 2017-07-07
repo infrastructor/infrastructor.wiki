@@ -4,12 +4,12 @@ List of currently implemented actions:
 * [file](#file)
 * [upload](#upload)
 * [group](#group)
-* [insertBlock](#insertBlock)
-* [replaceLine](#replaceLine)
+* [insertBlock](#insertblock)
+* [replaceLine](#replaceline)
 * [shell](#shell)
 * [template](#template)
 * [user](#user)
-* [waitForPort](./#waitForPort)
+* [waitForPort](#waitforport)
 
 ## directory
 Create a new directory.
