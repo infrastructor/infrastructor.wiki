@@ -212,7 +212,31 @@ inlineInventory {
 ```
 
 ## input
-documentation will be added soon
+Read user input from the command line
+
+| Attribute | Type    | Optional | Default Value     | Description           |
+| --------- | ------- | -------- | ----------------- | --------------------- |
+| message   | String  | yes      | 'enter a value: ' | a message to show before input |
+| secret    | boolean | yes      | false             | If true provided value are not shown during the input |
+
+##### examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.setup {
+  nodes {
+    def message = input message: 'please, provide a message: '
+    info "this is not a secret: $message"
+    def secret  = input message: 'please, provide a secret: ', secret: true
+    info "this is a secret: $secret"
+  }
+}
+```
 
 ## insertBlock
 Insert a block of text into a file
