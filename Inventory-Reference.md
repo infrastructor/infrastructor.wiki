@@ -153,7 +153,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
   }.setup {
     nodes {
-      println "Node ID: ${node.id}"
+      info "Node ID: ${node.id}"
     }
   }
 ```
@@ -227,7 +227,6 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       subnetId = 'subnet-XXXXXXXX'
       keyName = 'my_existing_key'
       securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
-      usePublicIp = true
     }
   }
 }.setup {
