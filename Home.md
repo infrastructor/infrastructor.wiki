@@ -19,17 +19,17 @@ inlineInventory {
 }.provision {
   task {
     shell sudo: true, command: 'apt update'
-    ['tmux', 'mc', 'htop'].each {
-        shell sudo: true, command: "apt install $it -y"
+    ['tmux', 'mc', 'htop'].each { pkg ->
+        shell sudo: true, command: "apt install $pkg -y"
     }
   }
 }
 ```
 The script above consists of two parts:
-* Inventory declaration: a set of node to provision.
-* Provisioning plan: a set of tasks/actions to run on the specified inventory.
+* Inventory definition - a set of node to provision.
+* Provisioning plan - a set of tasks/actions to run on the specified inventory.
 
-> Make sure you have a Java Virtual Machine installed before running Infrastructor
+> Java Virtual Machine is required to run Infrastructor
 
 To run the setup procedure open a command line and execute:
 ```shell
