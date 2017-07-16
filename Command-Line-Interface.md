@@ -7,70 +7,81 @@ List of currently implemented commands:
 * [decrypt](#decrypt)
 
 ## help
-#### Description:
+
+#### Description
 Print usage information
-#### Example:
+
+#### Examples
 ```
-infrastructor help
+$ infrastructor help
 ```
+
 ***
 
 ## version
-#### Description:
+
+#### Description
 Print current version
-#### Example:
+
+#### Examples
 ```
-infrastructor version
+$ infrastructor version
 ```
+
 ***
 
 ## run
-#### Description:
-Run a specified provisioning script
-#### Options:
 
-| Name | Description |
-| ---- | ----------- |
-| -f, --file | a file to run | 
-| -v, -V, --variable | a variable (key=value) to pass to a script | 
-| -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
+#### Description
+Run a specified provisioning script
+
+#### Options
+| Name               | Description                                                      |
+| ------------------ | ---------------------------------------------------------------- |
+| -f, --file         | a file to run                                                    | 
+| -v, -V, --variable | a variable (key=value) to pass to a script                       | 
+| -l, --log          | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
 #### Example:
 ```
-infrastructor run -f mysetup.groovy --log 3 -v ARG_X=VALUE_X -v ARG_Y=VALUE_Y
+$ infrastructor run -f mysetup.groovy --log 3 -v ARG_X=VALUE_X -v ARG_Y=VALUE_Y
 ```
 ***
 
 ## encrypt
-#### Description:
+
+#### Description
 Encrypt specified files using AES cipher + Base64 encoding
 
-#### Options:
+#### Options
+| Name       | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| -f, --file | file or directory to encrypt                                     | 
+| -m, --mode | decryption mode: FULL or PART. default: FULL                     | 
+| -l, --log  | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
-| Name | Description |
-| ---- | ----------- |
-| -f, --file | file or directory to encrypt | 
-| -m, --mode | decryption mode: FULL or PART. default: FULL | 
-| -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
+#### Examples
+```
+$ infrastructor encrypt -f service.properties
+```
 
-#### Example:
-```
-infrastructor encrypt -f service.properties
-```
 ***
+
 ## decrypt
-#### Description:
+
+#### Description
 Decrypt specified files using AES cipher + Base64 encoding
 
-#### Options:
+#### Options
+| Name       | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| -f, --file | file or directory to decrypt                                     | 
+| -m, --mode | decryption mode: FULL or PART. default: FULL                     | 
+| -l, --log  | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
-| Name | Description |
-| ---- | ----------- |
-| -f, --file | file or directory to decrypt | 
-| -m, --mode | decryption mode: FULL or PART. default: FULL | 
-| -l, --log | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
+#### Examples
+```
+$ infrastructor decrypt -f service.properties
+```
 
-#### Example:
-```
-infrastructor decrypt -f service.properties
-```
+***

@@ -13,27 +13,81 @@
 * [waitForPort](#waitforport)
 
 ## apply
-Execute an external script
 
-| Attribute | Type   | Optional | Default Value | Description           |
-| --------- | ------ | -------- | ------------- | --------------------- |
-| file      | String | no       | false         | run command with sudo |
-| bindings  | Map    | yes      | empty         | a map of properties to pass to external script |
+#### Description
+Execute an external closure within current node context
 
-##### examples
-update_hostname.groovy:
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                                    |
+| --------- | ------- | -------- | ------------- | ---------------------------------------------- |
+| closure   | Closure | no       | empty         | a closure to run                               |
+| params    | Map     | yes      | empty map     | a map of properties to pass to external script |
+
+##### Examples
+'apply' action usage:
 ```groovy
-info 'updating hostnames'
-file {
- sudo = true
- target = "/etc/hostname"
- content = hostname // 'hostname' property will be provided with apply:bindings
- owner = 'root'
- group = 'root'
- node = '0644'
+def common_actions = {
+  info "running common action on $node.id" // node is available in this context
+  shell "sudo apt update -y"
+  shell "sudo apt install tmux htop mc -y"
+}
+
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task {
+    apply closure: common_actions
+  }
 }
 ```
-'apply' action usage: 
+
+'apply' with parameters:
+```groovy
+def install_packages = { params ->
+  info "running common action on $node.id" // node is available in this context
+  shell "sudo apt update -y"
+  params.packages.each {
+    shell sudo: true, command "apt install $it -y"
+  }
+}
+
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task {
+    apply {
+      closure = install_packages
+      params = [packages: ['htop', 'tmux', 'mc']]
+    }
+  }
+}
+```
+
+'apply' actions from external file:
+
+update_hostname.groovy:
+```groovy
+return { params ->
+  file {
+   sudo = true
+   target = "/etc/hostname"
+   content = params.hostname
+   owner = 'root'
+   group = 'root'
+   node = '0644'
+  }
+}
+```
 ```groovy
 inlineInventory {
   node {
@@ -42,28 +96,32 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
+    def update_hostname = load 'update_hostname.groovy'
     apply {
-      file = 'update_hostname.groovy'
-      bindings = [hostname: 'myservice']
+      closure = update_hostname
+      params = [hostname: 'myservice']
     }
   }
 }
 ```
 
 ## directory
+
+#### Description
 Create a new directory.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| target | String | no | empty | directory path |
-| owner | String | yes | empty | set owner of the directory |
-| group | String | yes | empty | set group of the directory |
-| mode | String | yes | empty  | mode of the directory  |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                |
+| --------- | ------- | -------- | ------------- | -------------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo      |
+| target    | String  | no       | empty         | directory path             |
+| owner     | String  | yes      | empty         | set owner of the directory |
+| group     | String  | yes      | empty         | set group of the directory |
+| mode      | String  | yes      | empty         | mode of the directory      |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -72,8 +130,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     directory {
       sudo = true
       target = '/etc/myservice'
@@ -86,15 +144,18 @@ inlineInventory {
 ```
 
 ## fetch
+
+#### Description
 Fetch a file from remote node.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| source | boolean | no | empty | file to fetch |
-| target | boolean | no | empty | destination file name |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description           |
+| --------- | ------- | -------- | ------------- | --------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo |
+| source    | boolean | no       | empty         | file to fetch         |
+| target    | boolean | no       | empty         | destination file name |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -103,26 +164,29 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     fetch sudo: true, source: '/var/log/syslog', target: '/tmp/syslog'
   }
 }
 ```
 
 ## file
+
+#### Description
 Create a file with a specific content.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| target | String | no | empty | destination file name |
-| content | String | yes | empty | content to write to the file |
-| owner | String | yes | empty | set owner of the file |
-| group | String | yes | empty | set group of the file |
-| mode | String | yes | empty  | mode of the file |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                  |
+| ----------| ------- | -------- | ------------- | ---------------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo        |
+| target    | String  | no       | empty         | destination file name        |
+| content   | String  | yes      | empty         | content to write to the file |
+| owner     | String  | yes      | empty         | set owner of the file        |
+| group     | String  | yes      | empty         | set group of the file        |
+| mode      | String  | yes      | empty         | mode of the file             |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -131,8 +195,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     file {
       sudo = true
       target = '/etc/myservice/config.conf'
@@ -146,19 +210,22 @@ inlineInventory {
 ```
 
 ## upload
+
+#### Description
 Upload a file to a host.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| source | String | no | empty | source file path |
-| target | String | no | empty | target file path |
-| decryptionKey | String | no | empty | decryption key if the file was encrypted |
-| owner | String | yes | empty | set owner of the file |
-| group | String | yes | empty | set group of the file |
-| mode | String | yes | empty  | mode of the file |
+#### Attributes
+| Attribute     | Type    | Optional | Default Value | Description                              |
+| ------------- | ------- | -------- | ------------- | ---------------------------------------- |
+| sudo          | boolean | yes      | false         | run command with sudo                    |
+| source        | String  | no       | empty         | source file path                         |
+| target        | String  | no       | empty         | target file path                         |
+| decryptionKey | String  | no       | empty         | decryption key if the file was encrypted |
+| owner         | String  | yes      | empty         | set owner of the file                    |
+| group         | String  | yes      | empty         | set group of the file                    |
+| mode          | String  | yes      | empty         | mode of the file                         |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -167,8 +234,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     upload {
       sudo = true
       target = '/etc/myservice/config.conf'
@@ -182,15 +249,18 @@ inlineInventory {
 ```
 
 ## group
+
+#### Description
 Create a group.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| name | String | no | empty | group name |
-| gid | Integer | yes | empty | group id |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description           |
+| --------- | ------- | -------- | ------------- | --------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo |
+| name      | String  | no       | empty         | group name            |
+| gid       | Integer | yes      | empty         | group id              |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -199,8 +269,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     group name: 'docker'
     group name: 'tomcat', gid: 1234
     group(sudo: true) {
@@ -212,14 +282,17 @@ inlineInventory {
 ```
 
 ## input
+
+#### Description
 Read user input from the command line
 
-| Attribute | Type    | Optional | Default Value     | Description           |
-| --------- | ------- | -------- | ----------------- | --------------------- |
-| message   | String  | yes      | 'enter a value: ' | a message to show before input |
+#### Attributes
+| Attribute | Type    | Optional | Default Value     | Description                                           |
+| --------- | ------- | -------- | ----------------- | ----------------------------------------------------- |
+| message   | String  | yes      | 'enter a value: ' | a message to show before input                        |
 | secret    | boolean | yes      | false             | If true provided value are not shown during the input |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -228,8 +301,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     def message = input message: 'please, provide a message: '
     info "this is not a secret: $message"
     def secret  = input message: 'please, provide a secret: ', secret: true
@@ -239,19 +312,22 @@ inlineInventory {
 ```
 
 ## insertBlock
+
+#### Description
 Insert a block of text into a file
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| block | String | no | empty | a text block to insert |
-| position | Enum Integer | yes | START | where to insert the block: START or END |
-| target | String | no | empty | target file path |
-| owner | String | yes | empty | set owner of the file |
-| group | String | yes | empty | set group of the file |
-| mode | String | yes | empty  | mode of the file |
+#### Attributes
+| Attribute | Type         | Optional | Default Value | Description                             |
+| ----------| ------------ | -------- | ------------- | --------------------------------------- |
+| sudo      | boolean      | yes      | false         | run command with sudo                   |
+| block     | String       | no       | empty         | a text block to insert                  |
+| position  | Enum Integer | yes      | START         | where to insert the block: START or END |
+| target    | String       | no       | empty         | target file path                        |
+| owner     | String       | yes      | empty         | set owner of the file                   |
+| group     | String       | yes      | empty         | set group of the file                   |
+| mode      | String       | yes      | empty         | mode of the file                        |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -260,8 +336,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     insertBlock(sudo: true) {
       block = 'property=value'
       position = END
@@ -275,20 +351,23 @@ inlineInventory {
 ```
 
 ## replace
+
+#### Description
 Replace a text block in a file using regexp
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| regexp | String | no | empty | a regular expression to search a block to replace |
-| content | String | yes | empty | a replacement content |
-| all | boolean | yes | false | if true replace all occurrences |
-| target | String | no | empty | target file path |
-| owner | String | yes | empty | set owner of the file |
-| group | String | yes | empty | set group of the file |
-| mode | String | yes | empty  | mode of the file |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                                       |
+| --------- | ------- | -------- | ------------- | ------------------------------------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo                             |
+| regexp    | String  | no       | empty         | a regular expression to search a block to replace |
+| content   | String  | yes      | empty         | a replacement content                             |
+| all       | boolean | yes      | false         | if true replace all occurrences                   |
+| target    | String  | no       | empty         | target file path                                  |
+| owner     | String  | yes      | empty         | set owner of the file                             |
+| group     | String  | yes      | empty         | set group of the file                             |
+| mode      | String  | yes      | empty         | mode of the file                                  |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -297,8 +376,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     file {
       target  = '/tmp/test.txt'
       content = """\
@@ -325,19 +404,22 @@ inlineInventory {
 ```
 
 ## replaceLine
+
+#### Description
 Replace a line in a text file regexp
 
-| Attribute | Type | Optional | Default Value | Description |
-| --------- | ---- | -------- | ------------- | ----------- |
-| sudo   | boolean | yes | false | run command with sudo |
-| target | String  | no  | empty | target file path |
-| regexp | String  | no  | empty | a regular expression to search a block to replace |
-| line   | String  | yes | empty | a replacement content |
-| owner  | String  | yes | empty | set owner of the file |
-| group  | String  | yes | empty | set group of the file |
-| mode   | String  | yes | empty | mode of the file |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                                       |
+| --------- | ------- | -------- | ------------- | ------------------------------------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo                             |
+| target    | String  | no       | empty         | target file path                                  |
+| regexp    | String  | no       | empty         | a regular expression to search a block to replace |
+| line      | String  | yes      | empty         | a replacement content                             |
+| owner     | String  | yes      | empty         | set owner of the file                             |
+| group     | String  | yes      | empty         | set group of the file                             |
+| mode      | String  | yes      | empty         | mode of the file                                  |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -346,8 +428,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     replaceLine {
       target  = '/etc/myservice/myservice.conf'
       regexp  = /^line 2/
@@ -361,14 +443,17 @@ inlineInventory {
 ```
 
 ## shell
+
+#### Description
 Run a shell command.
 
-| Attribute | Type | Optional | Default Value | Description |
-| --------- | ---- | -------- | ------------- | ----------- |
-| sudo      | boolean | yes | false | run command with sudo |
-| command   | String  | no  | false | a command to run |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description           |
+| --------- | ------- | -------- | ------------- | --------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo |
+| command   | String  | no       | false         | a command to run      |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -377,8 +462,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     shell sudo: true, command: "apt update"
     shell "sudo apt update"
     shell(sudo: true) {
@@ -393,22 +478,25 @@ inlineInventory {
 ```
 
 ## template
+
+#### Description
 Create a text file based on given template.
 groovy.text.SimpleTemplateEngine is used for template processing.
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| sudo | boolean | yes | false | run command with sudo |
-| source | String | no | empty | path to template file |
-| bindings | Map | yes | empty | a map of properties to substitute with |
-| decryptionKey | String | no | empty | decryption key if the template was encrypted |
-| decryptionMode | String | no | PART | decryption mode: FULL or PART |  
-| target | String | no | empty | target file path |
-| owner | String | yes | empty | set owner of the file |
-| group | String | yes | empty | set group of the file |
-| mode | String | yes | empty  | mode of the file |
+#### Attributes
+| Attribute      | Type    | Optional | Default Value | Description                                  |
+| -------------- | ------- | -------- | ------------- | -------------------------------------------- |
+| sudo           | boolean | yes      | false         | run command with sudo                        |
+| source         | String  | no       | empty         | path to template file                        |
+| bindings       | Map     | yes      | empty         | a map of properties to substitute with       |
+| decryptionKey  | String  | no       | empty         | decryption key if the template was encrypted |
+| decryptionMode | String  | no       | PART          | decryption mode: FULL or PART                |  
+| target         | String  | no       | empty         | target file path                             |
+| owner          | String  | yes      | empty         | set owner of the file                        |
+| group          | String  | yes      | empty         | set group of the file                        |
+| mode           | String  | yes      | empty         | mode of the file                             |
 
-##### examples
+##### Examples
 mytemplate.txt:
 ```
 database.host=${databaseHost}
@@ -423,8 +511,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     template {
       source = 'mytemplate.txt'
       target = '/etc/myservice/myservice.conf'
@@ -446,17 +534,20 @@ database.host=3306
 ```
 
 ## user
+
+#### Description
 Create a user.
 
-| Attribute | Type | Optional | Default Value | Description |
-| --------- | ---- | -------- | ------------- | ----------- |
-| sudo  | boolean | yes | false | run command with sudo |
-| name  | String  | no  | empty | user's name |
-| uid   | String  | yes | empty | user's uid |
-| shell | String  | yes | empty | user's  shell |
-| home  | String  | yes | empty | user's home directory |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description           |
+| --------- | ------- | -------- | ------------- | --------------------- |
+| sudo      | boolean | yes      | false         | run command with sudo |
+| name      | String  | no       | empty         | user's name           |
+| uid       | String  | yes      | empty         | user's uid            |
+| shell     | String  | yes      | empty         | user's  shell         |
+| home      | String  | yes      | empty         | user's home directory |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -465,23 +556,26 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash'
   }
 }
 ```
 
 ## waitForPort
+
+#### Description
 Wait for a node's port is accepting connections.
 
-| Attribute | Type | Optional | Default Value | Description |
-| --------- | ---- | -------- | ------------- | ----------- |
-| port      | Integer | no  | 0 | port to wait for |
-| deplay    | Integer | yes | 1000  | delay between attempts (ms) |
-| attempts  | Integer | yes | 3     | amount of attempts |
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                 |
+| --------- | ------- | -------- | ------------- | --------------------------- |
+| port      | Integer | no       | 0             | port to wait for            |
+| deplay    | Integer | yes      | 1000          | delay between attempts (ms) |
+| attempts  | Integer | yes      | 3             | amount of attempts          |
 
-##### examples
+##### Examples
 ```groovy
 inlineInventory {
   node {
@@ -490,8 +584,8 @@ inlineInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes {
+}.provision {
+  task {
     waitForPort(port: 22, delay: 5000, attempts: 50)
   }
 }
