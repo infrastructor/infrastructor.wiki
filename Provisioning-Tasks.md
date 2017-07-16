@@ -32,12 +32,12 @@ It is possible to use logical operators in such expressions. Here are some examp
 
 ```groovy
 inlineInventory {
-  node id: 'node_A', host: '...', username: '...', keyfile: '...', tags: [web: true, priority: 1]
-  node id: 'node_B', host: '...', username: '...', keyfile: '...', tags: [web: true, priority: 2]
-  node id: 'node_C', host: '...', username: '...', keyfile: '...', tags: [db: true, priority: 1]
-  node id: 'node_D', host: '...', username: '...', keyfile: '...', tags: [db: true, priority: 2]
-  node id: 'node_E', host: '...', username: '...', keyfile: '...', tags: [service: true, priority: 1]
-  node id: 'node_F', host: '...', username: '...', keyfile: '...', tags: [service: true, priority: 2]
+  node id: 'node_A', ..., tags: [web: true, priority: 1]
+  node id: 'node_B', ..., tags: [web: true, priority: 2]
+  node id: 'node_C', ..., tags: [db: true, priority: 1]
+  node id: 'node_D', ..., tags: [db: true, priority: 2]
+  node id: 'node_E', ..., tags: [service: true, priority: 1]
+  node id: 'node_F', ..., tags: [service: true, priority: 2]
 }.provision {
   task (filter: {'web:true'}) { 
     // this task will be run on node_A and node_B 
