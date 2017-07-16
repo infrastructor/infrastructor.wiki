@@ -12,12 +12,12 @@ docker run -d -p 10022:22 --name infra-test infrastructor/ubuntu-sshd:latest
 ```  
 > There is no requirement to run the docker container above. You can use any node you have to test how Infrastructor works.
 
-Let's install some packages to the node. To do so we need to create a file setup.groovy with the following content:
+Let's install some packages to the node. To do so we need to create a file example.groovy with the following content:
 ```groovy
 inlineInventory {
-  node host: 'localhost', port: 10022, username: devops, password: devops
-}.setup {
-  nodes {
+  node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
+}.provision {
+  task {
     shell sudo: true, command: 'apt update'
     ['tmux', 'mc', 'htop'].each {
         shell sudo: true, command: "apt install $it -y"
@@ -26,14 +26,14 @@ inlineInventory {
 }
 ```
 The script above consists of two parts:
-* Inventory declaration: a set of node to setup.
-* Setup process declaration: a set of commands to run on the specified inventory.
+* Inventory declaration: a set of node to provision.
+* Provisioning plan: a set of tasks/actions to run on the specified inventory.
 
 > Make sure you have a Java Virtual Machine installed before running Infrastructor
 
 To run the setup procedure open a command line and execute:
 ```shell
-infrastructor run -f setup.groovy
+infrastructor run -f example.groovy
 ```
 We can achieve a bash session to check the packages has been successfully installed:
 ```
