@@ -21,6 +21,6 @@ To omit all tests use `-x test` parameter:
 #### enable AWS test (experimental, requires AWS resource ids change)
 By default AWS tests are disabled. To enable them you need to provide AWS access id, AWS secret access key and AWS region (eu-central-1 as an example):
 ```
-./gradlew clean build -PtestAws=true -PawsAccessKeyId="***" -PawsSecretKey="***" -PawsRegion="eu-central-1" 
+./gradlew clean build -PtestAws=true -PawsAccessKeyId="***" -PawsAccessSecretKey="***" -PawsRegion="eu-central-1" 
 ```
 
