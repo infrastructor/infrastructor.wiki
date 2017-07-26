@@ -39,6 +39,7 @@ Run a specified provisioning script
 | Name               | Description                                                      |
 | ------------------ | ---------------------------------------------------------------- |
 | -f, --file         | a file to run                                                    | 
+| -P, --profile      | a settings profile to activate                                   | 
 | -v, -V, --variable | a variable (key=value) to pass to a script                       | 
 | -l, --log          | log level: 0 - off, 1 - info, 2 - error, 3 - debug. 2 is default |
 
