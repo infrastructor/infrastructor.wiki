@@ -17,7 +17,7 @@ Let's install some packages to the node. To do so we need to create a file examp
 inlineInventory {
   node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
 }.provision {
-  task {
+  task name: 'install some packages', actions: {
     shell sudo: true, command: 'apt update'
     ['tmux', 'mc', 'htop'].each { pkg ->
         shell sudo: true, command: "apt install $pkg -y"
