@@ -40,7 +40,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     apply closure: common_actions
   }
 }
@@ -64,7 +64,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     apply {
       closure = install_packages
       params = [packages: ['htop', 'tmux', 'mc']]
@@ -97,7 +97,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     def update_hostname = load 'update_hostname.groovy'
     apply {
       closure = update_hostname
@@ -131,7 +131,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     directory {
       sudo = true
       target = '/etc/myservice'
@@ -165,7 +165,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     fetch sudo: true, source: '/var/log/syslog', target: '/tmp/syslog'
   }
 }
@@ -196,7 +196,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     file {
       sudo = true
       target = '/etc/myservice/config.conf'
@@ -235,7 +235,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     upload {
       sudo = true
       target = '/etc/myservice/config.conf'
@@ -270,7 +270,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     group name: 'docker'
     group name: 'tomcat', gid: 1234
     group(sudo: true) {
@@ -302,7 +302,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     def message = input message: 'please, provide a message: '
     info "this is not a secret: $message"
     def secret  = input message: 'please, provide a secret: ', secret: true
@@ -337,7 +337,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     insertBlock(sudo: true) {
       block = 'property=value'
       position = END
@@ -377,7 +377,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     file {
       target  = '/tmp/test.txt'
       content = """\
@@ -429,7 +429,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     replaceLine {
       target  = '/etc/myservice/myservice.conf'
       regexp  = /^line 2/
@@ -463,7 +463,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     shell sudo: true, command: "apt update"
     shell "sudo apt update"
     shell(sudo: true) {
@@ -512,7 +512,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     template {
       source = 'mytemplate.txt'
       target = '/etc/myservice/myservice.conf'
@@ -557,7 +557,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash'
   }
 }
@@ -585,7 +585,7 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
-  task {
+  task name: 'example', actions: {
     waitForPort(port: 22, delay: 5000, attempts: 50)
   }
 }
