@@ -21,7 +21,7 @@ def configuration = config 'configuration_example.groovy'
 
 inlineInventory { // ...
 }.provision {
-  task {
+  task name: 'example', actions: {
     temaplte {
       // ...
       bindings = [
@@ -53,7 +53,7 @@ These properties are directly accessible by provisioning script:
 ```groovy
 inlineInventory { // ...
 }.provision {
-  task {
+  task name: 'example', actions: {
     temaplte {
       // ...
       bindings = [
@@ -74,7 +74,7 @@ provisioning_script.groovy:
 ```groovy
 inlineInventory { // ...
 }.provision {
-  task {
+  task name: 'example', actions: {
     info "message: $message"
   }
 }
