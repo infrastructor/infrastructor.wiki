@@ -76,7 +76,7 @@ An example of the **upload** action:
 inlineInventory {
    // some nodes declaration here
 }.provision {
-   task {
+   task name: 'example', actions: {
       upload {
          source = 'resources/encrypted.properties'
          target = '/etc/myservice.conf'
@@ -92,7 +92,7 @@ An example of the **template** action:
 inlineInventory {
    // some nodes declaration here
 }.provision {
-   task {
+   task name: 'example', actions: {
       template {
          source = 'resources/encrypted.properties'
          target = '/etc/myservice.conf'
