@@ -3,28 +3,51 @@ Provisioning tasks define a list of action to run on specific set of hosts. We c
 inlineInventory {
   ...
 }.provision {
-  task {
+  task actions: {
     // some actions here
   }
 
-  task {
+  task name: 'simple task', actions: {
     // some actions here
   }
 
-  task {
+  task name: 'simple task', parallel: 5, actions: {
     // some actions here
   }
+  
+  task name: 'simple task', parallel: 5, filter: {'db_tag:true' && 'priority_tag:1'}, actions: {
+    // some actions here
+  }
+  
+  task(name: 'simple task', parallel: 5, filter: {'db_tag:true' && 'priority_tag:1'}) {
+    actions = {
+      // some actions here
+    } 
+    onSuccess = {
+      task actions: {
+        // it is possible to run a set of actions if the main task has been executed successfully
+      }
+    }
+    onFailure = {
+      task actions: {
+        // it is possible to run a set of actions if the main task has been failed
+      }
+    }
+  } 
 }
 ```
 
 #### Attributes
 Task element can have following attributes:
 
-| Attribute | Type    | Optional | Default Value  | Description                                                          |
-| --------- | ------- | -------- | -------------- | -------------------------------------------------------------------- |
-| name      | String  | yes      | 'unnamed task' | a human readable name of the task                                    |
-| filter    | Closure | yes      | { true }       | a filtering expression to specify a subset of node to run actions on |
-| parallel  | Integer | yes      | 1              | a number of nodes the task can be run on at the same time            |
+| Attribute | Type    | Optional | Default Value   | Description                                                          |
+| --------- | ------- | -------- | --------------- | -------------------------------------------------------------------- |
+| name      | String  | yes      | 'unnamed task'  | a human readable name of the task                                    |
+| filter    | Closure | yes      | { true }        | a filtering expression to specify a subset of node to run actions on |
+| parallel  | Integer | yes      | 1               | a number of nodes the task can be run on at the same time            |
+| actions   | Closure | no       | empty           | a set of actions to run                                              |
+| onSuccess | Closure | yes      | empty closure   | a set of actions to run if the task has finished without errors      |
+| onFailure | Closure | yes      | throw exception | a set of actions to run if the task has finished with an error       |
 
 #### Node filtering expression
 With the node filtering expression (NFE) we can define where to run the task. NFE is a closure which operates with string representation of the node tags.
@@ -39,17 +62,17 @@ inlineInventory {
   node id: 'node_E', ..., tags: [service: true, priority: 1]
   node id: 'node_F', ..., tags: [service: true, priority: 2]
 }.provision {
-  task (filter: {'web:true'}) { 
-    // this task will be run on node_A and node_B 
+  task name: 'this task will be run on node_A and node_B', filter: {'web:true'}, actions: { 
+    // install packages here 
   }
-  task (filter: {'web:true' || 'db:true'}) { 
-    // this task will be run on node_A, node_B, node_C, node_D 
+  task name: 'this task will be run on node_A, node_B, node_C, node_D', filter: {'web:true' || 'db:true'}, actions: { 
+    // update service configs here
   }
-  task (filter: {'db:true' && !'priority:2'}) { 
-    // this task will be run on node_C only
+  task name: 'this task will be run on node_C only', filter: {'db:true' && !'priority:2'}, actions: { 
+    // launch a new container here
   }
-  task (filter: { !('service:true' && 'priority:2') }) { 
-    // this task will be run on all nodes but node_F 
+  task name: 'this task will be run on all nodes but node_F', filter: { !('service:true' && 'priority:2') }, actions: { 
+    // collect system logs here
   }
 }
 ```
