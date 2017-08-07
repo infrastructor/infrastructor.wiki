@@ -26,7 +26,7 @@ inlineInventory {
       tags     = [monitoring: true, priority: 2]
       metadata = [mydata: 'some data here']
     }
-  }.setup {
+  }.provision {
     // setup actions will be here
   }
 ```
@@ -49,16 +49,16 @@ Define an inline inventory with 2 nodes and a simple setup script:
 inlineInventory {
     node host: 'mywebhost', username: 'devops', keyfile: 'path/to/private.key', tags: [web: true]
     node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
-  }.setup {
-    nodes(name: 'install common packages', parallel: 2) { // run on all nodes
+  }.provision {
+    task name: 'install common packages', parallel: 2, actions: { // run on all nodes
       shell sudo: true, command: 'apt update'
       shell 'sudo apt install docker.io'
     }
-    nodes(name: 'run a mysql docker container', tags: {'db:true'}) {
+    task name: 'run a mysql docker container', filter: {'db:true'}, actions: {
       // run on nodes where 'db:true' tag exists
       shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest'
     }
-    nodes(name: 'run a tomcat docker container', tags: {'web:true'}) {
+    task name: 'run a tomcat docker container', filter: {'web:true'}, actions: {
       // run on nodes where 'web:true' tag exists
       shell 'docker run -p 8080:8080 tomcat:latest'
     }
@@ -80,8 +80,8 @@ inlineInventory {
         tags = [web: true]
       }
     }
-  }.setup {
-    nodes(parallel: 5) {
+  }.provision {
+    task parallel: 5, actions: {
       shell "sudo apt update"
       ['tmux', 'htop', 'mc'].each { pkg ->
         shell sudo: true, command: "apt install $pkg -y"
@@ -116,14 +116,14 @@ inlineDockerInventory {
     username = 'devops'
     password = 'devops'
   }
-}.setup {
-  nodes(tags: {'monitoring:true'}) {
+}.provision {
+  task filter: {'monitoring:true'}, actions: {
     // run provisioning here
   }
-  nodes(tags: {'as:devops' && 'db:true'}) {
+  task filter: {'as:devops' && 'db:true'}, actions: {
     // run provisioning here
   }
-  nodes(tags: {'as:devops' && 'web:true'}) {
+  task filter: {'as:devops' && 'web:true'}, actions: {
     // run provisioning here
   }
 }
@@ -140,7 +140,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     keyfile  = 'resources/aws/aws_infrastructor_ci'
     usePublicIp = true
     tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.setup {
+  }.provision {
     // setup logic will be here
   }
 ```
@@ -151,8 +151,8 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     keyfile  = 'resources/aws/aws_infrastructor_ci'
     usePublicIp = true
     tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.setup {
-    nodes {
+  }.provision {
+    task name: 'example', actions: {
       info "Node ID: ${node.id}"
     }
   }
@@ -173,8 +173,8 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     keyfile  = 'resources/aws/aws_infrastructor_ci'
     usePublicIp = true
     tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.setup {
-    nodes {
+  }.provision {
+    task name: 'example', actions: {
       shell "sudo apt update"
       ['mc', 'tmux', 'htop'].each {
         shell sudo: true, command: "apt install $it -y"
@@ -191,12 +191,12 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     usePublicIp = true
     // all hosts with tag "managed = true" will be added to inventory.
     tags = [managed: 'true']
-  }.setup {
-    nodes(tags: {'db:true'}) {
+  }.provision {
+    task filter: {'db:true'}, actions: {
       shell "docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest"
     }
     // supposing that we have 2 instances with tag "web=true" and we want to setup them in parallel
-    nodes(tags: {'web:true'}, parallel: 2) {
+    task filter: {'web:true'}, parallel: 2, actions: {
       shell "docker run -p 8080:8080 tomcat:latest"
     }
   }
@@ -229,8 +229,8 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       securityGroupIds = ['sg-XXXXXXXX', sg-YYYYYYYY]
     }
   }
-}.setup {
-  nodes(tags: {'aws:state:removed' && 'aws:name:my-ec2-instance'}) {
+}.provision {
+  task filter: {'aws:state:removed' && 'aws:name:my-ec2-instance'}, actions: {
     // this part will be run if my-ec2-instance is going to be terminated
     // this could be useful if we want to migrate services from one node to another
     // for example, we can backup and fetch some data here
@@ -239,13 +239,13 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // definition will be used.   
   }
 
-  nodes(tags: {'aws:state:created' && 'aws:name:my-ec2-instance'}) {
+  task filter: {'aws:state:created' && 'aws:name:my-ec2-instance'}, actions: {
     // this part will be run if my-ec2-instance is going to be created
     // In case of service migration we can search for a backup created on a previous step
     // and then apply the backup for a new node provisioning
   }
 
-  nodes(tags: {'aws:state:updated' && 'aws:name:my-ec2-instance'}) {
+  task filter: {'aws:state:updated' && 'aws:name:my-ec2-instance'}, actions: {
     // in this case changes which do not require instance termination have been detected,
     // e.g. tags or security groups changes
   }
@@ -319,7 +319,7 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       tags = [web: true, priority: 1]
     }
   }
-}.setup {}
+}.provision {}
 ```
 ### route53 
 Managed AWS inventory provides basic support for domain records management with AWS Route53 service.
@@ -347,6 +347,6 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
       usePublicIp = true
     }
   }
-}.setup {}
+}.provision {}
 ```
 In the example above a single EC2 instance will be created first. After that Infrastructor will search for instances match {'front-server:true'} criteria and create an A-type DNS record using their public IP addresses. In case no instance have been found using the criteria specified, but there is a pre-existing DNS record - the record will be deleted.
