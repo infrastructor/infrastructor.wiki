@@ -62,16 +62,16 @@ inlineInventory {
   node id: 'node_E', ..., tags: [service: true, priority: 1]
   node id: 'node_F', ..., tags: [service: true, priority: 2]
 }.provision {
-  task name: 'this task will be run on node_A and node_B', filter: {'web:true'}, actions: { 
+  task name: 'run on node_A and node_B', filter: {'web:true'}, actions: { 
     // install packages here 
   }
-  task name: 'this task will be run on node_A, node_B, node_C, node_D', filter: {'web:true' || 'db:true'}, actions: { 
+  task name: 'run on node_A, node_B, node_C, node_D', filter: {'web:true' || 'db:true'}, actions: { 
     // update service configs here
   }
-  task name: 'this task will be run on node_C only', filter: {'db:true' && !'priority:2'}, actions: { 
+  task name: 'run on node_C only', filter: {'db:true' && !'priority:2'}, actions: { 
     // launch a new container here
   }
-  task name: 'this task will be run on all nodes but node_F', filter: { !('service:true' && 'priority:2') }, actions: { 
+  task name: 'run on all nodes but node_F', filter: { !('service:true' && 'priority:2') }, actions: { 
     // collect system logs here
   }
 }
