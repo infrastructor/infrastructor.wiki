@@ -1,5 +1,5 @@
 * [apply](#apply)
-* [canConnectTo](#canConnectTo)
+* [canConnectTo](#canconnectto)
 * [directory](#directory)
 * [fetch](#fetch)
 * [file](#file)
