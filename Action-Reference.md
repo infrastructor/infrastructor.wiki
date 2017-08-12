@@ -295,7 +295,6 @@ Run an simple HTTP GET query
 | code      | Integer     | an endpoint URL |
 | content   | InputStream | a response body |
 
-
 ##### Examples
 ```groovy
 inlineInventory {
