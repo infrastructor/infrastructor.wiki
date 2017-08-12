@@ -3,8 +3,8 @@
 * [directory](#directory)
 * [fetch](#fetch)
 * [file](#file)
-* [upload](#upload)
 * [group](#group)
+* [httpGet](#httpget)
 * [input](#input)
 * [insertBlock](#insertblock)
 * [replace](#replace)
@@ -12,6 +12,7 @@
 * [retry](#retry)
 * [shell](#shell)
 * [template](#template)
+* [upload](#upload)
 * [user](#user)
 * [waitForPort](#waitforport)
 
@@ -245,45 +246,6 @@ inlineInventory {
 }
 ```
 
-## upload
-
-#### Description
-Upload a file to a host.
-
-#### Attributes
-| Attribute     | Type    | Optional | Default Value | Description                              |
-| ------------- | ------- | -------- | ------------- | ---------------------------------------- |
-| sudo          | boolean | yes      | false         | run command with sudo                    |
-| source        | String  | no       | empty         | source file path                         |
-| target        | String  | no       | empty         | target file path                         |
-| decryptionKey | String  | no       | empty         | decryption key if the file was encrypted |
-| owner         | String  | yes      | empty         | set owner of the file                    |
-| group         | String  | yes      | empty         | set group of the file                    |
-| mode          | String  | yes      | empty         | mode of the file                         |
-
-##### Examples
-```groovy
-inlineInventory {
-  node {
-    host = 'localhost'
-    port = 10022
-    username = 'devops'
-    password = 'devops'
-  }
-}.provision {
-  task name: 'example', actions: {
-    upload {
-      sudo = true
-      target = '/etc/myservice/config.conf'
-      source = 'configs/config.conf' // a relative path can also be used
-      owner = 'devops'
-      group = 'devops'
-      mode = '600'
-    }
-  }
-}
-```
-
 ## group
 
 #### Description
@@ -313,6 +275,40 @@ inlineInventory {
       name = 'devops'
       gid  = 7777
     }
+  }
+}
+```
+
+## httpGet
+
+#### Description
+Run an simple HTTP GET query
+
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description     |
+| --------- | ------- | -------- | ------------- | --------------- |
+| url       | String  | yes      | false         | an endpoint URL |
+
+#### Return value
+| Attribute | Type        | Description     |
+| --------- | ----------- | --------------- |
+| code      | Integer     | an endpoint URL |
+| content   | InputStream | a response body |
+
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'example', actions: {
+    def result = httpGet url: 'https://github.com/infrastructor'
+    info "result code = $result.code"
   }
 }
 ```
@@ -601,6 +597,45 @@ Result /etc/myservice/myservice.conf:
 ```
 database.host=mydbhost
 database.host=3306
+```
+
+## upload
+
+#### Description
+Upload a file to a host.
+
+#### Attributes
+| Attribute     | Type    | Optional | Default Value | Description                              |
+| ------------- | ------- | -------- | ------------- | ---------------------------------------- |
+| sudo          | boolean | yes      | false         | run command with sudo                    |
+| source        | String  | no       | empty         | source file path                         |
+| target        | String  | no       | empty         | target file path                         |
+| decryptionKey | String  | no       | empty         | decryption key if the file was encrypted |
+| owner         | String  | yes      | empty         | set owner of the file                    |
+| group         | String  | yes      | empty         | set group of the file                    |
+| mode          | String  | yes      | empty         | mode of the file                         |
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'example', actions: {
+    upload {
+      sudo = true
+      target = '/etc/myservice/config.conf'
+      source = 'configs/config.conf' // a relative path can also be used
+      owner = 'devops'
+      group = 'devops'
+      mode = '600'
+    }
+  }
+}
 ```
 
 ## user
