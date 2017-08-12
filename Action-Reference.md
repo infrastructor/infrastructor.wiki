@@ -1,4 +1,5 @@
 * [apply](#apply)
+* [canConnectTo](#canConnectTo)
 * [directory](#directory)
 * [fetch](#fetch)
 * [file](#file)
@@ -104,6 +105,39 @@ inlineInventory {
     apply {
       closure = update_hostname
       params = [hostname: 'myservice']
+    }
+  }
+}
+```
+
+## canConnectTo
+
+#### Description
+Check the connectivity to a TCP port
+
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description       |
+| --------- | ------- | -------- | ------------- | ----------------- |
+| host      | String  | no       | empty         | a host to connect |
+| port      | Integer | no       | empty         | a port to connect |
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'run a tomcat server', actions: {
+    shell "docker run -d -p 8080:8080 tomcat"
+    retry count: 10, delay: 2000, actions: {
+      assert canConnectTo {
+        host = node.host
+        port = 8080
+      }
     }
   }
 }
