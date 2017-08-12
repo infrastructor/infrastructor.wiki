@@ -6,7 +6,9 @@
 * [group](#group)
 * [input](#input)
 * [insertBlock](#insertblock)
+* [replace](#replace)
 * [replaceLine](#replaceline)
+* [retry](#retry)
 * [shell](#shell)
 * [template](#template)
 * [user](#user)
@@ -437,6 +439,40 @@ inlineInventory {
       owner   = 'myservice'
       group   = 'myservice'
       mode    = '600'
+    }
+  }
+}
+```
+
+## retry
+
+#### Description
+Try to successfully execute a set of actions with a specified number of attempts.
+
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                              |
+| --------- | ------- | -------- | ------------- | ---------------------------------------- |
+| count     | boolean | yes      | 2             | a number of attempts                     |
+| delay     | String  | yes      | 0             | a delay between attempts in milliseconds |
+| actions   | String  | no       | empty         | a set of actions to run                  |
+
+##### Examples
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'run a tomcat server', actions: {
+    shell "docker run -d -p 8080:8080 tomcat"
+    retry count: 10, delay: 2000, actions: {
+      assert canConnectTo {
+        host = node.host
+        port = 8080
+      }
     }
   }
 }
