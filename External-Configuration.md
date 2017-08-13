@@ -22,7 +22,7 @@ def configuration = config 'configuration_example.groovy'
 inlineInventory { // ...
 }.provision {
   task name: 'example', actions: {
-    temaplte {
+    template {
       // ...
       bindings = [
         dbhost: configuration.env.live.dbhost
@@ -54,7 +54,7 @@ These properties are directly accessible by provisioning script:
 inlineInventory { // ...
 }.provision {
   task name: 'example', actions: {
-    temaplte {
+    template {
       // ...
       bindings = [
         dbhost: configuration.env.live.dbhost
