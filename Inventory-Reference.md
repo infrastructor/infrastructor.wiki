@@ -91,10 +91,9 @@ inlineInventory {
 ```
 
 ### Aws Inventory
-Aws Inventory allows you to define a set of running AWS nodes to be managed with the Infrastructor.
-It is possible to group existing nodes and run provisioning for them.
+Aws Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
 
-1. Define which instances are part of an inventory as well as how to establish an SSH connection to them:
+It is possible to define which instances are part of an inventory as well as how to establish an SSH connection to them:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -105,7 +104,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // setup logic will be here
   }
 ```
-2. Let's print all nodes from the inventory:
+Then we can run some tasks. Let's print all nodes from the inventory:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -319,7 +318,7 @@ Inline docker inventory can be useful for a testing purpose. It provides very si
 
 #### Examples
 ```groovy
-inlineDockerInventory {
+def inventory = inlineDockerInventory {
   node {
     image = 'infrastructor/ubuntu-sshd'
     tags  = ['as': 'root', monitoring: true]
@@ -338,7 +337,9 @@ inlineDockerInventory {
     username = 'devops'
     password = 'devops'
   }
-}.provision {
+}
+
+inventory.provision {
   task filter: {'monitoring:true'}, actions: {
     // run provisioning here
   }
@@ -349,4 +350,6 @@ inlineDockerInventory {
     // run provisioning here
   }
 }
+
+inventory.shutdown()
 ```
