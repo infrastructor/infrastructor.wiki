@@ -114,7 +114,7 @@ inlineInventory {
 ## canConnectTo
 
 #### Description
-Check the connectivity to a TCP port
+Check connectivity to a TCP port
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description       |
@@ -667,7 +667,9 @@ inlineInventory {
 }
 ```
 
-## waitForPort
+## waitForPort 
+
+Deprecated, see [canConnectTo](#canconnectto)
 
 #### Description
 Wait for a node's port is accepting connections.
