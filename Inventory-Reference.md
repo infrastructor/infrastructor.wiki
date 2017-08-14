@@ -1,7 +1,7 @@
 List of implemented inventories:
 * [Inline Inventory](#inline-inventory) 
-* [Aws Inventory](#aws-inventory)
-* [Managed Aws Inventory (experimental)](#managed-aws-inventory-experimental)
+* [AWS Inventory](#aws-inventory)
+* [Managed AWS Inventory (experimental)](#managed-aws-inventory-experimental)
 * [Inline Docker Inventory (experimental)](#inline-docker-inventory-experimental)
 
 ### Inline Inventory
@@ -90,8 +90,8 @@ inlineInventory {
   }
 ```
 
-### Aws Inventory
-Aws Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
+### AWS Inventory
+AWS Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
 
 It is possible to define which instances are part of an inventory as well as how to establish an SSH connection to them:
 ```groovy
@@ -172,9 +172,9 @@ infrastructor run -f setup.groovy \
 
 The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed state of the EC2 instances (create/remove/update) please take a look at Managed Aws Inventory.
 
-### Managed Aws Inventory (experimental)
+### Managed AWS Inventory (experimental)
 
-With Managed Aws Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
+With Managed AWS Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
 
 Let's define a managed inventory with a single EC2 instance:
 ```groovy
@@ -265,7 +265,7 @@ Plus some special tags:
 * aws:state:removed - if instance is going to be terminated after this setup
 * aws:state:updated - if instance has been updated during this setup
 
-All tags specified in ec2 {} declaration will be added to Node as is. You can also define a default _username_ and _keyfile_ for all nodes. The default username and keyfile are also used to connect to instances which are going to be terminated and have no definition. If you want to define node specific username and keyfile you can do it in the node definition section:
+All tags specified in ec2 {} declaration will be added to Node as is. You can also define a default _username_ and _keyfile_ for all nodes. The default username and keyfile are also used to connect to instances which are going to be terminated and have no definition. If you want to define a node specific username and a keyfile you can do it using the node definition section:
 ```groovy
 managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   ec2(tags: [managed: true], username: 'ubuntu', keyfile: 'ssh/private.key') {
