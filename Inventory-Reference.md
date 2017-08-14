@@ -1,8 +1,8 @@
 List of implemented inventories:
 * [Inline Inventory](#inline-inventory) 
-* [Inline Docker Inventory](#inline-docker-inventory)
 * [Aws Inventory](#aws-inventory)
-* [Managed Aws Inventory](#managed-aws-inventory)
+* [Managed Aws Inventory (experimental)](#managed-aws-inventory-experimental)
+* [Inline Docker Inventory (experimental)](#inline-docker-inventory-experimental)
 
 ### Inline Inventory
 Inline Inventory defines a set of node to setup within the same file where setup scenario is defined:
@@ -90,45 +90,6 @@ inlineInventory {
   }
 ```
 
-### Inline Docker Inventory
-Inline docker inventory can be useful for a testing purpose. It provides very simple functionality:
-- start a set of docker containers before running setup logic
-- remove all started containers after running setup logic
-
-#### Examples
-```groovy
-inlineDockerInventory {
-  node {
-    image = 'infrastructor/ubuntu-sshd'
-    tags  = ['as': 'root', monitoring: true]
-    username = 'root'
-    keyfile = 'resources/itest.pem'
-  }
-  node {
-    image = 'infrastructor/ubuntu-sshd'
-    tags  = ['as': 'devops', 'db': 'true']
-    username = 'devops'
-    password = 'devops'
-  }
-  node {
-    image = 'infrastructor/ubuntu-sshd'
-    tags  = ['as': 'devops', 'web': 'true']
-    username = 'devops'
-    password = 'devops'
-  }
-}.provision {
-  task filter: {'monitoring:true'}, actions: {
-    // run provisioning here
-  }
-  task filter: {'as:devops' && 'db:true'}, actions: {
-    // run provisioning here
-  }
-  task filter: {'as:devops' && 'web:true'}, actions: {
-    // run provisioning here
-  }
-}
-```
-
 ### Aws Inventory
 Aws Inventory allows you to define a set of running AWS nodes to be managed with the Infrastructor.
 It is possible to group existing nodes and run provisioning for them.
@@ -212,7 +173,7 @@ infrastructor run -f setup.groovy \
 
 The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed state of the EC2 instances (create/remove/update) please take a look at Managed Aws Inventory.
 
-### Managed Aws Inventory
+### Managed Aws Inventory (experimental)
 
 With Managed Aws Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
 
@@ -321,7 +282,7 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   }
 }.provision {}
 ```
-### route53 
+#### route53 
 Managed AWS inventory provides basic support for domain records management with AWS Route53 service.
 
 ```groovy
@@ -350,3 +311,42 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
 }.provision {}
 ```
 In the example above a single EC2 instance will be created first. After that Infrastructor will search for instances match {'front-server:true'} criteria and create an A-type DNS record using their public IP addresses. In case no instance have been found using the criteria specified, but there is a pre-existing DNS record - the record will be deleted.
+
+### Inline Docker Inventory (experimental)
+Inline docker inventory can be useful for a testing purpose. It provides very simple functionality:
+- start a set of docker containers before running setup logic
+- remove all started containers after running setup logic
+
+#### Examples
+```groovy
+inlineDockerInventory {
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'root', monitoring: true]
+    username = 'root'
+    keyfile = 'resources/itest.pem'
+  }
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'devops', 'db': 'true']
+    username = 'devops'
+    password = 'devops'
+  }
+  node {
+    image = 'infrastructor/ubuntu-sshd'
+    tags  = ['as': 'devops', 'web': 'true']
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task filter: {'monitoring:true'}, actions: {
+    // run provisioning here
+  }
+  task filter: {'as:devops' && 'db:true'}, actions: {
+    // run provisioning here
+  }
+  task filter: {'as:devops' && 'web:true'}, actions: {
+    // run provisioning here
+  }
+}
+```
