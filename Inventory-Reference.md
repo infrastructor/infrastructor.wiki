@@ -133,7 +133,7 @@ fileInventory files: "my_inventory.groovy", provision: {
 
 Nodes from two inventory files will be united to a single one. Duplicates will not be removed, but all added to the result inventory:
 ```groovy
-fileInventory files: ["my_inventory.groovy"], provision: {
+fileInventory files: ["my_inventory.groovy", "another_inventory.groovy"], provision: {
   task name: 'simple task', actions: {
     // some actions here
   }
