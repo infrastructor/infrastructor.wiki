@@ -99,7 +99,7 @@ Defines an inventory in the external file
 | Attribute | Type         | Optional | Default Value | Description                                       |
 | --------- | ------------ | -------- | ------------- | ------------------------------------------------- |
 | files     | String, List | no       | empty         | inventory file paths                              |
-| provision | Closure      | no       | empty         | a provisioning plan to run                        |
+| provision | Closure      | yes      | empty         | a provisioning plan to run                        |
 
 #### Examples
 my_inventory.groovy:
@@ -146,10 +146,6 @@ fileInventory("my_inventory.groovy", "another_inventory.groovy").provision: {
   }
 }
 ```
-
-
-
-
 
 ### AWS Inventory
 AWS Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
