@@ -1,5 +1,6 @@
 List of implemented inventories:
-* [Inline Inventory](#inline-inventory) 
+* [Inline Inventory](#inline-inventory)
+* [File Inventory (draft)](#file-inventory-draft)
 * [AWS Inventory](#aws-inventory)
 * [Managed AWS Inventory (experimental)](#managed-aws-inventory-experimental)
 * [Inline Docker Inventory (experimental)](#inline-docker-inventory-experimental)
@@ -32,16 +33,17 @@ inlineInventory {
 ```
 A node can have following attributes:
 
-| Attribute | Type | Optional | Default Value | Description |
-| -------------- | ------ | -------- | ------------- | ---------------- |
-| id | String | yes | empty | define a node id |
-| host | String | no | empty | host IP or host name |
-| port | Integer | yes | 22 | ssh port to connect to |
-| username | String | no | empty | SSH user name |
-| password | String | yes | empty | SSH password |
-| keyfile | String | yes | empty | path to SSH private key file |
-| tags | Map | yes | empty | a map of tags (key/value pairs) to group nodes by |
-| metadata | Map | yes | empty | any metadata to associate with the node |
+| Attribute | Type    | Optional | Default Value | Description                                       |
+| --------- | ------- | -------- | ------------- | ------------------------------------------------- |
+| id        | String  | yes      | empty         | define a node id                                  |
+| host      | String  | no       | empty         | host IP or host name                              |
+| port      | Integer | yes      | 22            | ssh port to connect to                            |
+| username  | String  | no       | empty         | SSH user name                                     |
+| password  | String  | yes      | empty         | SSH password                                      |
+| keyfile   | String  | yes      | empty         | path to SSH private key file                      |
+| tags      | Map     | yes      | empty         | a map of tags (key/value pairs) to group nodes by |
+| metadata  | Map     | yes      | empty         | any metadata to associate with the node           |
+
 #### Examples
 ##### example 1
 Define an inline inventory with 2 nodes and a simple setup script:
@@ -89,6 +91,65 @@ inlineInventory {
     }
   }
 ```
+
+### File Inventory (draft)
+
+Defines an inventory in the external file
+
+| Attribute | Type         | Optional | Default Value | Description                                       |
+| --------- | ------------ | -------- | ------------- | ------------------------------------------------- |
+| files     | String, List | no       | empty         | inventory file paths                              |
+| provision | Closure      | no       | empty         | a provisioning plan to run                        |
+
+#### Examples
+my_inventory.groovy:
+```groovy
+node host: 'mywebhost', username: 'devops', keyfile: 'path/to/private.key', tags: [web: true]
+node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
+```
+provisioning.groovy:
+```groovy
+fileInventory("my_inventory.groovy").provision {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+provisioning.groovy with alternative syntaxes:
+```groovy
+fileInventory(files: "my_inventory.groovy").provision {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+```groovy
+fileInventory files: "my_inventory.groovy", provision: {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+
+Nodes from two inventory files will be united to a single one. Duplicates will not be removed, but all added to the result inventory:
+```groovy
+fileInventory files: ["my_inventory.groovy"], provision: {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+```groovy
+fileInventory("my_inventory.groovy", "another_inventory.groovy").provision: {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+
+
+
+
 
 ### AWS Inventory
 AWS Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
@@ -243,7 +304,7 @@ In general a sequence of actions is:
 | tags             | Map              | Additional tags to associate with an instance       |
 | username         | String           | SSH username                                        |
 | keyfile          | String           | SSH private key file                                |
-| port             | Integer          | SSH port                                            | 
+| port             | Integer          | SSH port                                            |
 | metadata         | Map              | any additional data to associate with an instance   |
 | privateIp        | String           | a private ip for an instance                        |        
 
@@ -281,7 +342,7 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   }
 }.provision {}
 ```
-#### route53 
+#### route53
 Managed AWS inventory provides basic support for domain records management with AWS Route53 service.
 
 ```groovy
