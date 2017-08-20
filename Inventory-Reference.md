@@ -1,6 +1,6 @@
 List of implemented inventories:
 * [Inline Inventory](#inline-inventory)
-* [File Inventory](#file-inventory-draft)
+* [File Inventory](#file-inventory)
 * [AWS Inventory](#aws-inventory)
 * [Managed AWS Inventory (experimental)](#managed-aws-inventory-experimental)
 * [Inline Docker Inventory (experimental)](#inline-docker-inventory-experimental)
