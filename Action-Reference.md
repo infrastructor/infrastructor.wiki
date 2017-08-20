@@ -510,7 +510,7 @@ inlineInventory {
 ## shell
 
 #### Description
-Run a shell command.
+Run a single shell command or a set of shell commands.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description           |
@@ -519,6 +519,8 @@ Run a shell command.
 | command   | String  | no       | false         | a command to run      |
 
 ##### Examples
+Single line execution mode will run specified command on a remote host directly with *sudo* word concatenation if *sudo = true* attribute is present:
+
 ```groovy
 inlineInventory {
   node {
@@ -538,6 +540,25 @@ inlineInventory {
       sudo = true
       command = 'apt update'
     }
+  }
+}
+```
+Multiline command execution is activated if a *next line* (\n) character is present in the command. In this case a specified command will be written to a temp file on remote host first and then the file will be executed with *sh* interpreter: *sh /tmp/tempfile.sh* If *sudo = true* attribute is present the script will be executed as *sudo sh /tmp/tempfile.sh*:
+
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'example', actions: {
+    shell sudo: true, command: """
+      apt update
+      apt install tmux htop -y
+    """
   }
 }
 ```
@@ -667,7 +688,7 @@ inlineInventory {
 }
 ```
 
-## waitForPort 
+## waitForPort
 
 Deprecated, see [canConnectTo](#canconnectto)
 
