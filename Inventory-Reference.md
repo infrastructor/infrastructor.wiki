@@ -1,6 +1,6 @@
 List of implemented inventories:
 * [Inline Inventory](#inline-inventory)
-* [File Inventory (draft)](#file-inventory-draft)
+* [File Inventory](#file-inventory-draft)
 * [AWS Inventory](#aws-inventory)
 * [Managed AWS Inventory (experimental)](#managed-aws-inventory-experimental)
 * [Inline Docker Inventory (experimental)](#inline-docker-inventory-experimental)
@@ -92,7 +92,7 @@ inlineInventory {
   }
 ```
 
-### File Inventory (draft)
+### File Inventory
 
 Defines an inventory in the external file
 
