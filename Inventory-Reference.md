@@ -10,7 +10,7 @@ Inline Inventory defines a set of node to setup within the same file where setup
 ```groovy
 inlineInventory {
     // single line declaration
-    node host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]  
+    node host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]
     node host: 'server-2', username: 'devops', password: 'secret', tags: [db: true, priority: 2]
     // mixed declaration
     node(id: 'node_A', host: 'server-3') {
@@ -99,6 +99,7 @@ Defines an inventory in the external file
 | Attribute | Type         | Optional | Default Value | Description                                       |
 | --------- | ------------ | -------- | ------------- | ------------------------------------------------- |
 | files     | String, List | no       | empty         | inventory file paths                              |
+| params    | Map          | yes      | empty         | a map of properties to pass to inventory                        |
 | provision | Closure      | yes      | empty         | a provisioning plan to run                        |
 
 #### Examples
@@ -115,7 +116,7 @@ fileInventory("my_inventory.groovy").provision {
   }
 }
 ```
-provisioning.groovy with alternative syntaxes:
+Alternative syntax examples:
 ```groovy
 fileInventory(files: "my_inventory.groovy").provision {
   task name: 'simple task', actions: {
@@ -141,6 +142,19 @@ fileInventory files: ["my_inventory.groovy", "another_inventory.groovy"], provis
 ```
 ```groovy
 fileInventory("my_inventory.groovy", "another_inventory.groovy").provision: {
+  task name: 'simple task', actions: {
+    // some actions here
+  }
+}
+```
+
+Passing parameters to an inventory file:
+```groovy
+node host: 'mywebhost', username: 'devops', keyfile: KEYFILE, tags: [web: true]
+node host: 'mydbhost',  username: 'devops', keyfile: KEYFILE, tags: [db: true]
+```
+```groovy
+fileInventory(files: "my_inventory.groovy", params: [KEYFILE: 'path/to/private.key']).provision {
   task name: 'simple task', actions: {
     // some actions here
   }
@@ -253,7 +267,7 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     // for example, we can backup and fetch some data here
     // since removed instances are not part of the inventory definition, there is no way to define
     // a node specific username, keyfile and usePublicIp properties. The default properties from ec2
-    // definition will be used.   
+    // definition will be used.
   }
 
   task filter: {'aws:state:created' && 'aws:name:my-ec2-instance'}, actions: {
@@ -295,14 +309,14 @@ In general a sequence of actions is:
 | imageId          | Map              | A set of tags to identify managed nodes             |
 | instanceType     | String           | EC2 instance type (e.g. t2.micro)                   |
 | subnetId         | String           | EC2 subnet Id                                       |
-| keyName          | String           | EC2 keyname                                         |    
+| keyName          | String           | EC2 keyname                                         |
 | securityGroupIds | Set              | A set of security groups for an instance            |
 | tags             | Map              | Additional tags to associate with an instance       |
 | username         | String           | SSH username                                        |
 | keyfile          | String           | SSH private key file                                |
 | port             | Integer          | SSH port                                            |
 | metadata         | Map              | any additional data to associate with an instance   |
-| privateIp        | String           | a private ip for an instance                        |        
+| privateIp        | String           | a private ip for an instance                        |
 
 #### tags processing
 Infrastructor automatically maps EC2 instance tags to Node tags:
