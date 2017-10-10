@@ -45,3 +45,10 @@ def imageId = awsMachineImage {
 
 info "IMAGE ID: $imageId"
 ```
+
+The example above can be run with the Infrastructor CLI:
+
+```
+infrastructor run -f example.groovy -v AWS_ACCESS_KEY_ID=*** -v AWS_SECRET_ACCESS_KEY=***
+```
+
