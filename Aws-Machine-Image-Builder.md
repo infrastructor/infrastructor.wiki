@@ -1,4 +1,4 @@
-Aws Machine Image Builder helps to create a customized machine image which can be used later to launch an EC2 instance. The image builder launches a temporary EC2 instance, runs provisioning tasks and then builds an AMI based on it. As a final step the instance can be terminated.  
+Aws Machine Image Builder helps to create a customized machine image which can be used later to launch an EC2 instance. The image builder launches a temporary EC2 instance, runs provisioning tasks and then builds an AMI based on it. As a final step the temporary instance can be terminated.  
 
 ##### Example:
 ```groovy
