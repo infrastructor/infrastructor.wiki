@@ -1,1 +1,47 @@
-To be defined
+Aws Machine Image Builder helps to create a customized machine image which can be used later to launch an EC2 instance.
+
+##### Example:
+```groovy
+def imageId = awsMachineImage {
+  awsAccessKeyId     = AWS_ACCESS_KEY_ID
+  awsAccessSecretKey = AWS_SECRET_ACCESS_KEY
+  awsRegion          = 'eu-central-1'
+  imageName          = 'my-image'
+  usePublicIp        = true
+  terminateInstance  = true
+  node {
+    name             = 'dummy'
+    imageId          = 'ami-12345678'
+    instanceType     = 't2.micro'
+    subnetId         = 'subnet-12345678'
+    keyName          = 'my_ssh_key'
+    securityGroupIds = ['sg-12345678']
+    username         = 'ubuntu'
+    keyfile          = 'path/to/a/keyfile.pem'
+    blockDeviceMapping {
+      name                = '/dev/sda1'
+      volumeSize          = 16
+      volumeType          = 'gp2'
+      deleteOnTermination = true
+    }
+  }
+}.build {
+  task name: 'install common packages', actions: {
+    info 'wating for SSH connection'
+    retry count: 50, delay: 5000, actions: {
+      assert canConnectTo {
+        host = node.host
+        port = 22
+      }
+    }
+
+    info 'installing docker'
+    shell sudo: true, command: '''
+        curl -Ssl https://get.docker.com | sh
+        usermod -aG docker ubuntu
+      '''
+  }
+}
+
+info "IMAGE ID: $imageId"
+```
