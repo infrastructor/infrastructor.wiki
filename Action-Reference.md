@@ -622,7 +622,7 @@ database.host=3306
 ## upload
 
 #### Description
-Upload a file to a host.
+Upload a file or a folder to a remote host.
 
 #### Attributes
 | Attribute     | Type    | Optional | Default Value | Description                              |
@@ -630,12 +630,15 @@ Upload a file to a host.
 | sudo          | boolean | yes      | false         | run command with sudo                    |
 | source        | String  | no       | empty         | source file path                         |
 | target        | String  | no       | empty         | target file path                         |
+| includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)    |
+| excludes      | String  | no       | empty         | exclude file pattern (e.g. *.conf)       |
 | decryptionKey | String  | no       | empty         | decryption key if the file was encrypted |
 | owner         | String  | yes      | empty         | set owner of the file                    |
 | group         | String  | yes      | empty         | set group of the file                    |
 | mode          | String  | yes      | empty         | mode of the file                         |
 
 ##### Examples
+Upload a single file:
 ```groovy
 inlineInventory {
   node {
@@ -650,6 +653,29 @@ inlineInventory {
       sudo = true
       target = '/etc/myservice/config.conf'
       source = 'configs/config.conf' // a relative path can also be used
+      owner = 'devops'
+      group = 'devops'
+      mode = '600'
+    }
+  }
+}
+```
+Upload a folder:
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'example', actions: {
+    upload {
+      sudo = true
+      target = '/etc/myservice/resources'
+      source = 'myservice/resources'
+      includes = '**/*.properties'
       owner = 'devops'
       group = 'devops'
       mode = '600'
