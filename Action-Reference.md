@@ -12,7 +12,7 @@ Aws Machine Image Builder helps to create a customized machine image which can b
 | recreate           | Boolean | yes      | false         | Recreate an existing image                              |
 | waitingCount       | Integer | yes      | 100           | A number of checks for long running operations          |
 | waitingDelay       | Integer | yes      | 3000          | A delay between checks for long running operations (ms) |
-| node               | Closure | yes      | null          | A base node specification. See example below            |
+| node               | Closure | yes      | null          | A base node specification. See an example below         |
 
 ##### Example:
 ```groovy
