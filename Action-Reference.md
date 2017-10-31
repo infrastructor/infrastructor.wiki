@@ -23,9 +23,10 @@ def imageId = awsMachineImage {
   awsRegion          = 'eu-central-1'
 
   imageName          = 'my-image'
+  recreate           = true
   usePublicIp        = true
   terminateInstance  = true
-
+  
   waitingCount       = 100  
   waitingDelay       = 3000
 
