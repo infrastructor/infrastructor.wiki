@@ -306,7 +306,7 @@ In general a sequence of actions is:
 | Attribute        | Type             | Description                                         |
 | ---------------- | ---------------- | --------------------------------------------------- |
 | name             | Integer          | The number of threads to use to modify an inventory |
-| imageId          | Map              | A set of tags to identify managed nodes             |
+| imageId          | Map              | AMI ID of the EC2 instance                          |
 | instanceType     | String           | EC2 instance type (e.g. t2.micro)                   |
 | subnetId         | String           | EC2 subnet Id                                       |
 | keyName          | String           | EC2 keyname                                         |
