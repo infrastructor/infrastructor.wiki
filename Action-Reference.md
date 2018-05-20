@@ -152,7 +152,7 @@ Create a new directory.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | target    | String  | no       | empty         | directory path                 |
 | owner     | String  | yes      | empty         | set owner of the directory     |
 | group     | String  | yes      | empty         | set group of the directory     |
@@ -188,7 +188,7 @@ Fetch a file from remote node.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | source    | boolean | no       | empty         | file to fetch                  |
 | target    | boolean | no       | empty         | destination file name          |
 
@@ -216,7 +216,7 @@ Create a file with a specific content.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | ----------| ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | target    | String  | no       | empty         | destination file name          |
 | content   | String  | yes      | empty         | content to write to the file   |
 | owner     | String  | yes      | empty         | set owner of the file          |
@@ -254,7 +254,7 @@ Create a group.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | name      | String  | no       | empty         | group name                     |
 | gid       | Integer | yes      | empty         | group id                       |
 
@@ -350,7 +350,7 @@ Insert a block of text into a file
 #### Attributes
 | Attribute | Type         | Optional | Default Value | Description                             |
 | ----------| ------------ | -------- | ------------- | --------------------------------------- |
-| user      | String       | yes      | false         | run command as a specific user          |
+| user      | String       | yes      | false         | run the action as a specific user          |
 | block     | String       | no       | empty         | a text block to insert                  |
 | position  | Enum Integer | yes      | START         | where to insert the block: START or END |
 | target    | String       | no       | empty         | target file path                        |
@@ -389,7 +389,7 @@ Replace a text block in a file using regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | false         | run command as a specific user                    |
+| user      | String  | yes      | false         | run the action as a specific user                    |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | content   | String  | yes      | empty         | a replacement content                             |
 | all       | boolean | yes      | false         | if true replace all occurrences                   |
@@ -442,7 +442,7 @@ Replace a line in a text file regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | false         | run command as a specific user                    |
+| user      | String  | yes      | false         | run the action as a specific user                    |
 | target    | String  | no       | empty         | target file path                                  |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | line      | String  | yes      | empty         | a replacement content                             |
@@ -515,7 +515,7 @@ Run a single shell command or a set of shell commands.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | command   | String  | no       | false         | a command to run               |
 
 ##### Examples
@@ -572,7 +572,7 @@ groovy.text.SimpleTemplateEngine is used for template processing.
 #### Attributes
 | Attribute      | Type    | Optional | Default Value | Description                                  |
 | -------------- | ------- | -------- | ------------- | -------------------------------------------- |
-| user           | String  | yes      | false         | run command as a specific user               |
+| user           | String  | yes      | false         | run the action as a specific user               |
 | source         | String  | no       | empty         | path to template file                        |
 | bindings       | Map     | yes      | empty         | a map of properties to substitute with       |
 | decryptionKey  | String  | no       | empty         | decryption key if the template was encrypted |
@@ -627,7 +627,7 @@ Upload a file or a folder to a remote host.
 #### Attributes
 | Attribute     | Type    | Optional | Default Value | Description                              |
 | ------------- | ------- | -------- | ------------- | ---------------------------------------- |
-| user          | String  | yes      | false         | run command as a specific user           |
+| user          | String  | yes      | false         | run the action as a specific user           |
 | source        | String  | no       | empty         | source file path                         |
 | target        | String  | no       | empty         | target file path                         |
 | includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)    |
@@ -692,7 +692,7 @@ Create a user.
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                    |
 | --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run command as a specific user |
+| user      | String  | yes      | false         | run the action as a specific user |
 | name      | String  | no       | empty         | user's name                    |
 | uid       | String  | yes      | empty         | user's uid                     |
 | shell     | String  | yes      | empty         | user's  shell                  |
