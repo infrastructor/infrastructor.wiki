@@ -56,7 +56,7 @@ def install_packages = { params ->
   info "running common action on $node.id" // node is available in this context
   shell "sudo apt update -y"
   params.packages.each {
-    shell sudo: true, command "apt install $it -y"
+    shell command: "sudo apt install $it -y"
   }
 }
 
@@ -83,7 +83,7 @@ update_hostname.groovy:
 ```groovy
 return { params ->
   file {
-   sudo = true
+   user = 'root'
    target = "/etc/hostname"
    content = params.hostname
    owner = 'root'
@@ -150,13 +150,13 @@ inlineInventory {
 Create a new directory.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                |
-| --------- | ------- | -------- | ------------- | -------------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo      |
-| target    | String  | no       | empty         | directory path             |
-| owner     | String  | yes      | empty         | set owner of the directory |
-| group     | String  | yes      | empty         | set group of the directory |
-| mode      | String  | yes      | empty         | mode of the directory      |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| --------- | ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| target    | String  | no       | empty         | directory path                 |
+| owner     | String  | yes      | empty         | set owner of the directory     |
+| group     | String  | yes      | empty         | set group of the directory     |
+| mode      | String  | yes      | empty         | mode of the directory          |
 
 ##### Examples
 ```groovy
@@ -170,7 +170,7 @@ inlineInventory {
 }.provision {
   task name: 'example', actions: {
     directory {
-      sudo = true
+      user = 'devops'
       target = '/etc/myservice'
       owner = 'myservice'
       group = 'myservice'
@@ -186,11 +186,11 @@ inlineInventory {
 Fetch a file from remote node.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description           |
-| --------- | ------- | -------- | ------------- | --------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo |
-| source    | boolean | no       | empty         | file to fetch         |
-| target    | boolean | no       | empty         | destination file name |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| --------- | ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| source    | boolean | no       | empty         | file to fetch                  |
+| target    | boolean | no       | empty         | destination file name          |
 
 ##### Examples
 ```groovy
@@ -203,7 +203,7 @@ inlineInventory {
   }
 }.provision {
   task name: 'example', actions: {
-    fetch sudo: true, source: '/var/log/syslog', target: '/tmp/syslog'
+    fetch user: 'devops', source: '/var/log/syslog', target: '/tmp/syslog'
   }
 }
 ```
@@ -214,14 +214,14 @@ inlineInventory {
 Create a file with a specific content.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                  |
-| ----------| ------- | -------- | ------------- | ---------------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo        |
-| target    | String  | no       | empty         | destination file name        |
-| content   | String  | yes      | empty         | content to write to the file |
-| owner     | String  | yes      | empty         | set owner of the file        |
-| group     | String  | yes      | empty         | set group of the file        |
-| mode      | String  | yes      | empty         | mode of the file             |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| ----------| ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| target    | String  | no       | empty         | destination file name          |
+| content   | String  | yes      | empty         | content to write to the file   |
+| owner     | String  | yes      | empty         | set owner of the file          |
+| group     | String  | yes      | empty         | set group of the file          |
+| mode      | String  | yes      | empty         | mode of the file               |
 
 ##### Examples
 ```groovy
@@ -235,7 +235,7 @@ inlineInventory {
 }.provision {
   task name: 'example', actions: {
     file {
-      sudo = true
+      user = 'devops'
       target = '/etc/myservice/config.conf'
       content = 'service.property=value'
       owner = 'devops'
@@ -252,11 +252,11 @@ inlineInventory {
 Create a group.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description           |
-| --------- | ------- | -------- | ------------- | --------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo |
-| name      | String  | no       | empty         | group name            |
-| gid       | Integer | yes      | empty         | group id              |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| --------- | ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| name      | String  | no       | empty         | group name                     |
+| gid       | Integer | yes      | empty         | group id                       |
 
 ##### Examples
 ```groovy
@@ -271,7 +271,7 @@ inlineInventory {
   task name: 'example', actions: {
     group name: 'docker'
     group name: 'tomcat', gid: 1234
-    group(sudo: true) {
+    group(user: 'devops') {
       name = 'devops'
       gid  = 7777
     }
@@ -350,7 +350,7 @@ Insert a block of text into a file
 #### Attributes
 | Attribute | Type         | Optional | Default Value | Description                             |
 | ----------| ------------ | -------- | ------------- | --------------------------------------- |
-| sudo      | boolean      | yes      | false         | run command with sudo                   |
+| user      | String       | yes      | false         | run command as a specific user          |
 | block     | String       | no       | empty         | a text block to insert                  |
 | position  | Enum Integer | yes      | START         | where to insert the block: START or END |
 | target    | String       | no       | empty         | target file path                        |
@@ -369,7 +369,7 @@ inlineInventory {
   }
 }.provision {
   task name: 'example', actions: {
-    insertBlock(sudo: true) {
+    insertBlock(user: 'devops') {
       block = 'property=value'
       position = END
       target = '/etc/myservice/myservice.conf'
@@ -389,7 +389,7 @@ Replace a text block in a file using regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo                             |
+| user      | String  | yes      | false         | run command as a specific user                    |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | content   | String  | yes      | empty         | a replacement content                             |
 | all       | boolean | yes      | false         | if true replace all occurrences                   |
@@ -442,7 +442,7 @@ Replace a line in a text file regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo                             |
+| user      | String  | yes      | false         | run command as a specific user                    |
 | target    | String  | no       | empty         | target file path                                  |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | line      | String  | yes      | empty         | a replacement content                             |
@@ -513,13 +513,13 @@ inlineInventory {
 Run a single shell command or a set of shell commands.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description           |
-| --------- | ------- | -------- | ------------- | --------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo |
-| command   | String  | no       | false         | a command to run      |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| --------- | ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| command   | String  | no       | false         | a command to run               |
 
 ##### Examples
-Single line execution mode will run specified command on a remote host directly with *sudo* word concatenation if *sudo = true* attribute is present:
+Single line execution mode will run specified command on a remote host directly with *sudo* word concatenation if a user is specified *user = 'someuser'*, e.g. *sudo -s -u $user command*:
 
 ```groovy
 inlineInventory {
@@ -531,19 +531,19 @@ inlineInventory {
   }
 }.provision {
   task name: 'example', actions: {
-    shell sudo: true, command: "apt update"
+    shell user: 'root', command: "apt update"
     shell "sudo apt update"
-    shell(sudo: true) {
+    shell(user: 'root') {
       command = 'apt update'
     }
     shell {
-      sudo = true
+      user = 'root'
       command = 'apt update'
     }
   }
 }
 ```
-Multiline command execution is activated if a *next line* (\n) character is present in the command. In this case a specified command will be written to a temp file on remote host first and then the file will be executed with *sh* interpreter: *sh /tmp/tempfile.sh* If *sudo = true* attribute is present the script will be executed as *sudo sh /tmp/tempfile.sh*:
+Multiline command execution is activated if a *next line* (\n) character is present in the command. In this case a specified command will be written to a temp file on a remote host first and then the file will be executed with *sh* interpreter: *sh /tmp/tempfile.sh* If *user* attribute is present the script will be executed as *sudo -s -u $user sh /tmp/tempfile.sh*:
 
 ```groovy
 inlineInventory {
@@ -555,7 +555,7 @@ inlineInventory {
   }
 }.provision {
   task name: 'example', actions: {
-    shell sudo: true, command: """
+    shell user: 'devops', command: """
       apt update
       apt install tmux htop -y
     """
@@ -572,7 +572,7 @@ groovy.text.SimpleTemplateEngine is used for template processing.
 #### Attributes
 | Attribute      | Type    | Optional | Default Value | Description                                  |
 | -------------- | ------- | -------- | ------------- | -------------------------------------------- |
-| sudo           | boolean | yes      | false         | run command with sudo                        |
+| user           | String  | yes      | false         | run command as a specific user               |
 | source         | String  | no       | empty         | path to template file                        |
 | bindings       | Map     | yes      | empty         | a map of properties to substitute with       |
 | decryptionKey  | String  | no       | empty         | decryption key if the template was encrypted |
@@ -627,7 +627,7 @@ Upload a file or a folder to a remote host.
 #### Attributes
 | Attribute     | Type    | Optional | Default Value | Description                              |
 | ------------- | ------- | -------- | ------------- | ---------------------------------------- |
-| sudo          | boolean | yes      | false         | run command with sudo                    |
+| user          | String  | yes      | false         | run command as a specific user           |
 | source        | String  | no       | empty         | source file path                         |
 | target        | String  | no       | empty         | target file path                         |
 | includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)    |
@@ -650,7 +650,7 @@ inlineInventory {
 }.provision {
   task name: 'example', actions: {
     upload {
-      sudo = true
+      user = 'devops'
       target = '/etc/myservice/config.conf'
       source = 'configs/config.conf' // a relative path can also be used
       owner = 'devops'
@@ -672,7 +672,7 @@ inlineInventory {
 }.provision {
   task name: 'example', actions: {
     upload {
-      sudo = true
+      user = 'devops'
       target = '/etc/myservice/resources'
       source = 'myservice/resources'
       includes = '**/*.properties'
@@ -690,13 +690,13 @@ inlineInventory {
 Create a user.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description           |
-| --------- | ------- | -------- | ------------- | --------------------- |
-| sudo      | boolean | yes      | false         | run command with sudo |
-| name      | String  | no       | empty         | user's name           |
-| uid       | String  | yes      | empty         | user's uid            |
-| shell     | String  | yes      | empty         | user's  shell         |
-| home      | String  | yes      | empty         | user's home directory |
+| Attribute | Type    | Optional | Default Value | Description                    |
+| --------- | ------- | -------- | ------------- | ------------------------------ |
+| user      | String  | yes      | false         | run command as a specific user |
+| name      | String  | no       | empty         | user's name                    |
+| uid       | String  | yes      | empty         | user's uid                     |
+| shell     | String  | yes      | empty         | user's  shell                  |
+| home      | String  | yes      | empty         | user's home directory          |
 
 ##### Examples
 ```groovy
