@@ -572,7 +572,7 @@ groovy.text.SimpleTemplateEngine is used for template processing.
 #### Attributes
 | Attribute      | Type    | Optional | Default Value | Description                                  |
 | -------------- | ------- | -------- | ------------- | -------------------------------------------- |
-| user           | String  | yes      | false         | run the action as a specific user               |
+| user           | String  | yes      | empty         | run the action as a specific user               |
 | source         | String  | no       | empty         | path to template file                        |
 | bindings       | Map     | yes      | empty         | a map of properties to substitute with       |
 | decryptionKey  | String  | no       | empty         | decryption key if the template was encrypted |
