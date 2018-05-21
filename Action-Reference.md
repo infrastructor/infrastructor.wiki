@@ -19,19 +19,19 @@
 ## apply
 
 #### Description
-Execute an external closure within current node context
+Execute an external closure within a current node context.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                                    |
-| --------- | ------- | -------- | ------------- | ---------------------------------------------- |
-| closure   | Closure | no       | empty         | a closure to run                               |
-| params    | Map     | yes      | empty map     | a map of properties to pass to external script |
+| Attribute | Type    | Optional | Default Value | Description                                        |
+| --------- | ------- | -------- | ------------- | -------------------------------------------------- |
+| closure   | Closure | no       | empty         | a closure to run                                   |
+| params    | Map     | yes      | empty map     | a map of properties to pass to the closure         |
 
 ##### Examples
 'apply' action usage:
 ```groovy
 def common_actions = {
-  info "running common action on $node.id" // node is available in this context
+  info "running common action on $node.id" // a node reference is available in the current context
   shell "sudo apt update -y"
   shell "sudo apt install tmux htop mc -y"
 }
@@ -50,10 +50,10 @@ inlineInventory {
 }
 ```
 
-'apply' with parameters:
+'apply' with a map of parameters:
 ```groovy
 def install_packages = { params ->
-  info "running common action on $node.id" // node is available in this context
+  info "running common action on $node.id"
   shell "sudo apt update -y"
   params.packages.each {
     shell command: "sudo apt install $it -y"
@@ -77,7 +77,7 @@ inlineInventory {
 }
 ```
 
-'apply' actions from external file:
+'apply' actions defined in an external file:
 
 update_hostname.groovy:
 ```groovy
@@ -114,7 +114,7 @@ inlineInventory {
 ## canConnectTo
 
 #### Description
-Check connectivity to a TCP port
+Check if connectivity is avaiable for a TCP port.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description       |
@@ -150,13 +150,13 @@ inlineInventory {
 Create a new directory.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| target    | String  | no       | empty         | directory path                 |
-| owner     | String  | yes      | empty         | set owner of the directory     |
-| group     | String  | yes      | empty         | set group of the directory     |
-| mode      | String  | yes      | empty         | mode of the directory          |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| --------- | ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| target    | String  | no       | empty         | directory path                    |
+| owner     | String  | yes      | empty         | set owner of the directory        |
+| group     | String  | yes      | empty         | set group of the directory        |
+| mode      | String  | yes      | empty         | mode of the directory             |
 
 ##### Examples
 ```groovy
@@ -183,14 +183,14 @@ inlineInventory {
 ## fetch
 
 #### Description
-Fetch a file from remote node.
+Fetch a file from a remote node.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| source    | boolean | no       | empty         | file to fetch                  |
-| target    | boolean | no       | empty         | destination file name          |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| --------- | ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| source    | boolean | no       | empty         | file to fetch                     |
+| target    | boolean | no       | empty         | destination file name             |
 
 ##### Examples
 ```groovy
@@ -214,14 +214,14 @@ inlineInventory {
 Create a file with a specific content.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| ----------| ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| target    | String  | no       | empty         | destination file name          |
-| content   | String  | yes      | empty         | content to write to the file   |
-| owner     | String  | yes      | empty         | set owner of the file          |
-| group     | String  | yes      | empty         | set group of the file          |
-| mode      | String  | yes      | empty         | mode of the file               |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| ----------| ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| target    | String  | no       | empty         | destination file name             |
+| content   | String  | yes      | empty         | content to write to the file      |
+| owner     | String  | yes      | empty         | set owner of the file             |
+| group     | String  | yes      | empty         | set group of the file             |
+| mode      | String  | yes      | empty         | mode of the file                  |
 
 ##### Examples
 ```groovy
@@ -249,14 +249,14 @@ inlineInventory {
 ## group
 
 #### Description
-Create a group.
+Create a new group.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| name      | String  | no       | empty         | group name                     |
-| gid       | Integer | yes      | empty         | group id                       |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| --------- | ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| name      | String  | no       | empty         | group name                        |
+| gid       | Integer | yes      | empty         | group id                          |
 
 ##### Examples
 ```groovy
@@ -282,12 +282,12 @@ inlineInventory {
 ## httpGet
 
 #### Description
-Run an simple HTTP GET query
+Run a simple HTTP GET query.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description     |
 | --------- | ------- | -------- | ------------- | --------------- |
-| url       | String  | yes      | false         | an endpoint URL |
+| url       | String  | yes      | empty         | an endpoint URL |
 
 #### Return value
 | Attribute | Type        | Description     |
@@ -389,7 +389,7 @@ Replace a text block in a file using regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | false         | run the action as a specific user                    |
+| user      | String  | yes      | empty         | run the action as a specific user                 |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | content   | String  | yes      | empty         | a replacement content                             |
 | all       | boolean | yes      | false         | if true replace all occurrences                   |
@@ -442,7 +442,7 @@ Replace a line in a text file regexp
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                       |
 | --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | false         | run the action as a specific user                    |
+| user      | String  | yes      | empty         | run the action as a specific user                 |
 | target    | String  | no       | empty         | target file path                                  |
 | regexp    | String  | no       | empty         | a regular expression to search a block to replace |
 | line      | String  | yes      | empty         | a replacement content                             |
@@ -513,10 +513,10 @@ inlineInventory {
 Run a single shell command or a set of shell commands.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| command   | String  | no       | false         | a command to run               |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| --------- | ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| command   | String  | no       | empty         | a command to run                  |
 
 ##### Examples
 Single line execution mode will run specified command on a remote host directly with *sudo* word concatenation if a user is specified *user = 'someuser'*, e.g. *sudo -s -u $user command*:
@@ -690,13 +690,13 @@ inlineInventory {
 Create a user.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                    |
-| --------- | ------- | -------- | ------------- | ------------------------------ |
-| user      | String  | yes      | false         | run the action as a specific user |
-| name      | String  | no       | empty         | user's name                    |
-| uid       | String  | yes      | empty         | user's uid                     |
-| shell     | String  | yes      | empty         | user's  shell                  |
-| home      | String  | yes      | empty         | user's home directory          |
+| Attribute | Type    | Optional | Default Value | Description                       |
+| --------- | ------- | -------- | ------------- | --------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user |
+| name      | String  | no       | empty         | user's name                       |
+| uid       | String  | yes      | empty         | user's uid                        |
+| shell     | String  | yes      | empty         | user's  shell                     |
+| home      | String  | yes      | empty         | user's home directory             |
 
 ##### Examples
 ```groovy
