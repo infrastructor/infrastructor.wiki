@@ -14,7 +14,6 @@
 * [template](#template)
 * [upload](#upload)
 * [user](#user)
-* [waitForPort](#waitforport)
 
 ## apply
 
@@ -77,7 +76,7 @@ inlineInventory {
 }
 ```
 
-'apply' actions defined in an external file:
+'apply' actions which are defined in an external file:
 
 update_hostname.groovy:
 ```groovy
@@ -183,7 +182,7 @@ inlineInventory {
 ## fetch
 
 #### Description
-Fetch a file from a remote node.
+Fetch a file from a remote host.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                       |
@@ -315,13 +314,13 @@ inlineInventory {
 ## input
 
 #### Description
-Read user input from the command line
+Read user input from the command line.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value     | Description                                           |
-| --------- | ------- | -------- | ----------------- | ----------------------------------------------------- |
-| message   | String  | yes      | 'enter a value: ' | a message to show before input                        |
-| secret    | boolean | yes      | false             | If true provided value are not shown during the input |
+| Attribute | Type    | Optional | Default Value     | Description                                            |
+| --------- | ------- | -------- | ----------------- | ------------------------------------------------------ |
+| message   | String  | yes      | 'enter a value: ' | an input request message                               |
+| secret    | boolean | yes      | false             | if true, provided value are not shown during the input |
 
 ##### Examples
 ```groovy
@@ -345,18 +344,18 @@ inlineInventory {
 ## insertBlock
 
 #### Description
-Insert a block of text into a file
+Insert a block of text into a file.
 
 #### Attributes
-| Attribute | Type         | Optional | Default Value | Description                             |
-| ----------| ------------ | -------- | ------------- | --------------------------------------- |
-| user      | String       | yes      | empty         | run the action as a specific user       |
-| block     | String       | no       | empty         | a text block to insert                  |
-| position  | Enum Integer | yes      | START         | where to insert the block: START or END |
-| target    | String       | no       | empty         | target file path                        |
-| owner     | String       | yes      | empty         | set owner of the file                   |
-| group     | String       | yes      | empty         | set group of the file                   |
-| mode      | String       | yes      | empty         | mode of the file                        |
+| Attribute | Type           | Optional | Default Value | Description                             |
+| ----------| -------------- | -------- | ------------- | --------------------------------------- |
+| user      | String         | yes      | empty         | run the action as a specific user       |
+| block     | String         | no       | empty         | a text block to insert                  |
+| position  | Enum / Integer | yes      | START         | where to insert the block: START or END |
+| target    | String         | no       | empty         | target file path                        |
+| owner     | String         | yes      | empty         | set owner of the file                   |
+| group     | String         | yes      | empty         | set group of the file                   |
+| mode      | String         | yes      | empty         | mode of the file                        |
 
 ##### Examples
 ```groovy
@@ -384,19 +383,19 @@ inlineInventory {
 ## replace
 
 #### Description
-Replace a text block in a file using regexp
+Replace a text block in a file using a regexp.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                                       |
-| --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | empty         | run the action as a specific user                 |
-| regexp    | String  | no       | empty         | a regular expression to search a block to replace |
-| content   | String  | yes      | empty         | a replacement content                             |
-| all       | boolean | yes      | false         | if true replace all occurrences                   |
-| target    | String  | no       | empty         | target file path                                  |
-| owner     | String  | yes      | empty         | set owner of the file                             |
-| group     | String  | yes      | empty         | set group of the file                             |
-| mode      | String  | yes      | empty         | mode of the file                                  |
+| Attribute | Type    | Optional | Default Value | Description                                           |
+| --------- | ------- | -------- | ------------- | ----------------------------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user                     |
+| regexp    | String  | no       | empty         | a regular expression to search a text blok to replace |
+| content   | String  | yes      | empty         | a replacement content                                 |
+| all       | boolean | yes      | false         | if 'true' replace all occurrences                     |
+| target    | String  | no       | empty         | a target file path                                    |
+| owner     | String  | yes      | empty         | set owner of the file                                 |
+| group     | String  | yes      | empty         | set group of the file                                 |
+| mode      | String  | yes      | empty         | mode of the file                                      |
 
 ##### Examples
 ```groovy
@@ -437,18 +436,18 @@ inlineInventory {
 ## replaceLine
 
 #### Description
-Replace a line in a text file regexp
+Replace a line in a text file using a regexp.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                                       |
-| --------- | ------- | -------- | ------------- | ------------------------------------------------- |
-| user      | String  | yes      | empty         | run the action as a specific user                 |
-| target    | String  | no       | empty         | target file path                                  |
-| regexp    | String  | no       | empty         | a regular expression to search a block to replace |
-| line      | String  | yes      | empty         | a replacement content                             |
-| owner     | String  | yes      | empty         | set owner of the file                             |
-| group     | String  | yes      | empty         | set group of the file                             |
-| mode      | String  | yes      | empty         | mode of the file                                  |
+| Attribute | Type    | Optional | Default Value | Description                                               |
+| --------- | ------- | -------- | ------------- | --------------------------------------------------------- |
+| user      | String  | yes      | empty         | run the action as a specific user                         |
+| target    | String  | no       | empty         | a target file path                                        |
+| regexp    | String  | no       | empty         | a regular expression to search for a text line to replace |
+| line      | String  | yes      | empty         | a replacement content                                     |
+| owner     | String  | yes      | empty         | set owner of the file                                     |
+| group     | String  | yes      | empty         | set group of the file                                     |
+| mode      | String  | yes      | empty         | mode of the file                                          |
 
 ##### Examples
 ```groovy
@@ -519,7 +518,7 @@ Run a single shell command or a set of shell commands.
 | command   | String  | no       | empty         | a command to run                  |
 
 ##### Examples
-Single line execution mode will run specified command on a remote host directly with *sudo* word concatenation if a user is specified *user = 'someuser'*, e.g. *sudo -s -u $user command*:
+Single line execution mode will run the specified command on a remote host with *sudo* word concatenation if a user is set *user = 'someuser'*, e.g. *sudo -s -u $user command*:
 
 ```groovy
 inlineInventory {
@@ -543,7 +542,7 @@ inlineInventory {
   }
 }
 ```
-Multiline command execution is activated if a *next line* (\n) character is present in the command. In this case a specified command will be written to a temp file on a remote host first and then the file will be executed with *sh* interpreter: *sh /tmp/tempfile.sh* If *user* attribute is present the script will be executed as *sudo -s -u $user sh /tmp/tempfile.sh*:
+The multiline command execution will be activated if a *next line* (\n) character is present in the command. In this case a specified command will be written to a temporary file on a remote host first and then the file will be run with *sh* interpreter: *sh /tmp/tempfile.sh* If *user* attribute is present the script will be run as *sudo -s -u $user sh /tmp/tempfile.sh*:
 
 ```groovy
 inlineInventory {
@@ -566,21 +565,20 @@ inlineInventory {
 ## template
 
 #### Description
-Create a text file based on given template.
-groovy.text.SimpleTemplateEngine is used for template processing.
+Create a text file based on a given template using groovy.text.SimpleTemplateEngine template processor.
 
 #### Attributes
-| Attribute      | Type    | Optional | Default Value | Description                                  |
-| -------------- | ------- | -------- | ------------- | -------------------------------------------- |
-| user           | String  | yes      | empty         | run the action as a specific user            |
-| source         | String  | no       | empty         | path to template file                        |
-| bindings       | Map     | yes      | empty         | a map of properties to substitute with       |
-| decryptionKey  | String  | no       | empty         | decryption key if the template was encrypted |
-| decryptionMode | String  | no       | PART          | decryption mode: FULL or PART                |  
-| target         | String  | no       | empty         | target file path                             |
-| owner          | String  | yes      | empty         | set owner of the file                        |
-| group          | String  | yes      | empty         | set group of the file                        |
-| mode           | String  | yes      | empty         | mode of the file                             |
+| Attribute      | Type    | Optional | Default Value | Description                                    |
+| -------------- | ------- | -------- | ------------- | ---------------------------------------------- |
+| user           | String  | yes      | empty         | run the action as a specific user              |
+| source         | String  | no       | empty         | a path to template file                        |
+| bindings       | Map     | yes      | empty         | a map of properties to substitute with         |
+| decryptionKey  | String  | no       | empty         | a decryption key if the template was encrypted |
+| decryptionMode | String  | no       | PART          | decryption mode: FULL or PART                  |  
+| target         | String  | no       | empty         | a target file path                             |
+| owner          | String  | yes      | empty         | set owner of the file                          |
+| group          | String  | yes      | empty         | set group of the file                          |
+| mode           | String  | yes      | empty         | mode of the file                               |
 
 ##### Examples
 mytemplate.txt:
@@ -625,17 +623,17 @@ database.host=3306
 Upload a file or a folder to a remote host.
 
 #### Attributes
-| Attribute     | Type    | Optional | Default Value | Description                              |
-| ------------- | ------- | -------- | ------------- | ---------------------------------------- |
-| user          | String  | yes      | empty         | run the action as a specific user        |
-| source        | String  | no       | empty         | source file path                         |
-| target        | String  | no       | empty         | target file path                         |
-| includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)    |
-| excludes      | String  | no       | empty         | exclude file pattern (e.g. *.conf)       |
-| decryptionKey | String  | no       | empty         | decryption key if the file was encrypted |
-| owner         | String  | yes      | empty         | set owner of the file                    |
-| group         | String  | yes      | empty         | set group of the file                    |
-| mode          | String  | yes      | empty         | mode of the file                         |
+| Attribute     | Type    | Optional | Default Value | Description                                  |
+| ------------- | ------- | -------- | ------------- | -------------------------------------------- |
+| user          | String  | yes      | empty         | run the action as a specific user            |
+| source        | String  | no       | empty         | a source file path                           |
+| target        | String  | no       | empty         | a target file path                           |
+| includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)        |
+| excludes      | String  | no       | empty         | exclude file pattern (e.g. *.conf)           |
+| decryptionKey | String  | no       | empty         | a decryption key (if the file was encrypted) |
+| owner         | String  | yes      | empty         | set owner of the file                        |
+| group         | String  | yes      | empty         | set group of the file                        |
+| mode          | String  | yes      | empty         | mode of the file                             |
 
 ##### Examples
 Upload a single file:
@@ -695,7 +693,7 @@ Create a user.
 | user      | String  | yes      | empty         | run the action as a specific user |
 | name      | String  | no       | empty         | user's name                       |
 | uid       | String  | yes      | empty         | user's uid                        |
-| shell     | String  | yes      | empty         | user's  shell                     |
+| shell     | String  | yes      | empty         | user's shell                      |
 | home      | String  | yes      | empty         | user's home directory             |
 
 ##### Examples
@@ -710,36 +708,6 @@ inlineInventory {
 }.provision {
   task name: 'example', actions: {
     user name: 'devops', uid: 1001, home: '/home/devops', shell: '/bin/bash'
-  }
-}
-```
-
-## waitForPort
-
-Deprecated, see [canConnectTo](#canconnectto)
-
-#### Description
-Wait for a node's port is accepting connections.
-
-#### Attributes
-| Attribute | Type    | Optional | Default Value | Description                 |
-| --------- | ------- | -------- | ------------- | --------------------------- |
-| port      | Integer | no       | 0             | port to wait for            |
-| deplay    | Integer | yes      | 1000          | delay between attempts (ms) |
-| attempts  | Integer | yes      | 3             | amount of attempts          |
-
-##### Examples
-```groovy
-inlineInventory {
-  node {
-    host = 'localhost'
-    port = 10022
-    username = 'devops'
-    password = 'devops'
-  }
-}.provision {
-  task name: 'example', actions: {
-    waitForPort(port: 22, delay: 5000, attempts: 50)
   }
 }
 ```
