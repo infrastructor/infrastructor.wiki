@@ -18,9 +18,9 @@ inlineInventory {
   node host: 'localhost', port: 10022, username: 'devops', password: 'devops'
 }.provision {
   task name: 'install some packages', actions: {
-    shell sudo: true, command: 'apt update'
+    shell 'sudo apt update'
     ['tmux', 'mc', 'htop'].each { pkg ->
-        shell sudo: true, command: "apt install $pkg -y"
+        shell "sudo apt install $pkg -y"
     }
   }
 }

@@ -53,8 +53,10 @@ inlineInventory {
     node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
   }.provision {
     task name: 'install common packages', parallel: 2, actions: { // run on all nodes
-      shell sudo: true, command: 'apt update'
-      shell 'sudo apt install docker.io'
+      shell user: 'root', command: '''
+        apt update
+        apt install docker.io
+      '''
     }
     task name: 'run a mysql docker container', filter: {'db:true'}, actions: {
       // run on nodes where 'db:true' tag exists
@@ -86,7 +88,7 @@ inlineInventory {
     task parallel: 5, actions: {
       shell "sudo apt update"
       ['tmux', 'htop', 'mc'].each { pkg ->
-        shell sudo: true, command: "apt install $pkg -y"
+        shell "sudo apt install $pkg -y"
       }
     }
   }

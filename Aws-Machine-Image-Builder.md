@@ -50,7 +50,7 @@ def imageId = awsMachineImage {
 }.build {
 
   task name: 'install docker', actions: {
-    shell sudo: true, command: '''
+    shell user: 'root', command: '''
         curl -Ssl https://get.docker.com | sh
         usermod -aG docker ubuntu
       '''
