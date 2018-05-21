@@ -26,7 +26,7 @@ Execute an external closure within a current node context.
 | closure   | Closure | no       | empty         | a closure to run                                   |
 | params    | Map     | yes      | empty map     | a map of properties to pass to the closure         |
 
-##### Examples
+#### Examples
 'apply' action usage:
 ```groovy
 def common_actions = {
@@ -121,7 +121,7 @@ Check if connectivity is avaiable for a TCP port.
 | host      | String  | no       | empty         | a host to connect |
 | port      | Integer | no       | empty         | a port to connect |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -157,7 +157,7 @@ Create a new directory.
 | group     | String  | yes      | empty         | set group of the directory        |
 | mode      | String  | yes      | empty         | mode of the directory             |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -191,7 +191,7 @@ Fetch a file from a remote host.
 | source    | boolean | no       | empty         | file to fetch                     |
 | target    | boolean | no       | empty         | destination file name             |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -222,7 +222,7 @@ Create a file with a specific content.
 | group     | String  | yes      | empty         | set group of the file             |
 | mode      | String  | yes      | empty         | mode of the file                  |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -257,7 +257,7 @@ Create a new group.
 | name      | String  | no       | empty         | group name                        |
 | gid       | Integer | yes      | empty         | group id                          |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -294,7 +294,7 @@ Run a simple HTTP GET query.
 | code      | Integer     | an endpoint URL |
 | content   | InputStream | a response body |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -322,7 +322,7 @@ Read user input from the command line.
 | message   | String  | yes      | 'enter a value: ' | an input request message                               |
 | secret    | boolean | yes      | false             | if true, provided value are not shown during the input |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -357,7 +357,7 @@ Insert a block of text into a file.
 | group     | String         | yes      | empty         | set group of the file                   |
 | mode      | String         | yes      | empty         | mode of the file                        |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -397,7 +397,7 @@ Replace a text block in a file using a regexp.
 | group     | String  | yes      | empty         | set group of the file                                 |
 | mode      | String  | yes      | empty         | mode of the file                                      |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -449,7 +449,7 @@ Replace a line in a text file using a regexp.
 | group     | String  | yes      | empty         | set group of the file                                     |
 | mode      | String  | yes      | empty         | mode of the file                                          |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -484,7 +484,7 @@ Try to successfully execute a set of actions with a specified number of attempts
 | delay     | String  | yes      | 0             | a delay between attempts in milliseconds |
 | actions   | String  | no       | empty         | a set of actions to run                  |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
@@ -517,7 +517,7 @@ Run a single shell command or a set of shell commands.
 | user      | String  | yes      | empty         | run the action as a specific user |
 | command   | String  | no       | empty         | a command to run                  |
 
-##### Examples
+#### Examples
 Single line execution mode will run the specified command on a remote host with *sudo* word concatenation if a user is set *user = 'someuser'*, e.g. *sudo -s -u $user command*:
 
 ```groovy
@@ -580,7 +580,7 @@ Create a text file based on a given template using groovy.text.SimpleTemplateEng
 | group          | String  | yes      | empty         | set group of the file                          |
 | mode           | String  | yes      | empty         | mode of the file                               |
 
-##### Examples
+#### Examples
 mytemplate.txt:
 ```
 database.host=${databaseHost}
@@ -635,7 +635,7 @@ Upload a file or a folder to a remote host.
 | group         | String  | yes      | empty         | set group of the file                        |
 | mode          | String  | yes      | empty         | mode of the file                             |
 
-##### Examples
+#### Examples
 Upload a single file:
 ```groovy
 inlineInventory {
@@ -696,7 +696,7 @@ Create a user.
 | shell     | String  | yes      | empty         | user's shell                      |
 | home      | String  | yes      | empty         | user's home directory             |
 
-##### Examples
+#### Examples
 ```groovy
 inlineInventory {
   node {
