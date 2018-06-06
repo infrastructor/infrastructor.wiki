@@ -77,7 +77,7 @@ inventory.shutdown()
 
 ## External actions
 
-In order to use a custom action in serveral provisioning scripts it can be defined in a separated file. Then the action can be loaded using 'load' function.
+In order to use a custom action in serveral provisioning scripts it can be defined in a separated file. Then the action can be loaded using _load_ function.
 
 _print_uptime.groovy:_
 ```groovy
@@ -112,7 +112,7 @@ inventory.shutdown()
 
 ## Modules
 
-To simplify definition of multiple actions we can create a module. Module can be loaded with 'load' function.
+To simplify definition of multiple actions we can create a module. Module can be loaded with _load_ function.
 
 _my_actions.groovy:_
 ```groovy
