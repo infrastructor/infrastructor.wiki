@@ -1,5 +1,3 @@
-# How to create custom actions
-
 Infrastructor provides a simple way to define and register custom actions. It can help to keep code base clean and reuse logic across multiple provisioning scripts. There is no need to modify and rebuild Infrastructor from sources. All custom actions can be part of a provisioning code base and can be stored in the same repository.
 
 ## Local actions
