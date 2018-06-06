@@ -1,3 +1,4 @@
+* [action](#action)
 * [apply](#apply)
 * [canConnectTo](#canconnectto)
 * [directory](#directory)
@@ -15,10 +16,47 @@
 * [upload](#upload)
 * [user](#user)
 
+## action
+available since version 0.1.9
+
+#### Description
+Registers a custom action in the node execution context.
+
+#### Attributes
+| Attribute | Type    | Optional | Default Value | Description                                        |
+| --------- | ------- | -------- | ------------- | -------------------------------------------------- |
+| name      | String  | no       | empty string  | a name of an action                                |
+| closure   | Closure | no       | empty closure | a closure to run                                   |
+
+#### Examples
+```groovy
+// custom action definition 
+action name: 'print_uptime', closure: {
+  def result = shell 'uptime'
+  info "$node.id uptime: ${result.output.trim()}"
+}
+
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  task name: 'example', actions: {
+    // the custom action is avalable in the node execution context
+    print_uptime() 
+  }
+}
+
+inventory.shutdown()
+```
+
 ## apply
 
 #### Description
-Execute an external closure within a current node context.
+Execute an external closure within a current node execution context.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                        |
