@@ -1,7 +1,5 @@
 # Welcome to the Infrastructor wiki!
 
-Attention: A comprehensive documentation is still in progress and will be available soon.
-
 ## What is Infrastructor?
 Infrastructor is a simple utility to manage and automate setup procedures of your servers. It is an honest automation framework: Infrastructor just connects to a specified list of hosts by SSH and runs commands you tell it to run. It is portable: running on top of Java Virtual Machine Infrastructor can be launcher on many popular OS (Linux, Windows, Mac). It has a rich syntax (based on Groovy programming language) and great extensibility. Infrastructor does not require any additional packages or agents to be installed on the target hosts. The only thing it needs is an SSH connection.
 
