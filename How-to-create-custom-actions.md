@@ -2,7 +2,7 @@ Infrastructor provides a simple way to define and register custom actions. It ca
 
 ## Local actions
 
-Local actions are defined in the same file where a provisioning plan is defined. To define a custom action you need to create a closure which can use existing actions. Then the action can be registered using [action](https://github.com/infrastructor/infrastructor/wiki/Action-Reference#apply) function with a given name: 
+Local actions are defined in the same file where a provisioning plan is defined. To define a custom action you need to create a closure which can use existing actions. Then the action can be registered using [action](https://github.com/infrastructor/infrastructor/wiki/Action-Reference#action) function with a given name: 
 
 ```groovy
 // custom action definition 
