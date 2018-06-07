@@ -1,8 +1,8 @@
 Infrastructor supports encryption and decryption of files. This can be useful in case you want to keep sensitive information in the same source control repository where provisioning scripts are stored.
 
 There are 2 types of encryption:
-- FULL - encryption of an entire file content.
-- PART - partial encryption of a file.
+- [FULL](#full-encryption) - encryption of an entire file content.
+- [PART](#partial-encryption) - partial encryption of a file.
 
 Infrastructor utilize AES algorithm (128 bits key) + Base64 encoding. 
 
