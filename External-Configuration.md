@@ -33,7 +33,7 @@ inlineInventory { // ...
 ```
 
 ### System wide configuration 'settings.groovy': 
-System wide settings are located in the _${user.home}/.infrastructor/settings.groovy_. This file is loaded with ConfigSlurper on application startup. 
+System wide settings are located in the _${user.home}/.infrastructor/settings.groovy_. This file is loaded with ConfigSlurper when provisioning is starting up. 
 
 Settings file example:
 ```groovy
@@ -48,7 +48,7 @@ env {
   }
 }
 ```
-These properties are directly accessible by provisioning script:
+These properties are directly accessible by a provisioning script:
 ```groovy
 inlineInventory { // ...
 }.provision {
@@ -63,7 +63,7 @@ inlineInventory { // ...
   }
 }
 ```
-Command line parameters overrides settings properties if defined:
+Command line parameters override settings properties:
 
 Settings file example:
 ```groovy
