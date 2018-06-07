@@ -1,4 +1,3 @@
-# Command Line Interface
 List of currently implemented commands:
 * [help](#help)
 * [version](#version)
