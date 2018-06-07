@@ -1,3 +1,4 @@
+List of currently implemented actions and utility functions:
 * [action](#action)
 * [apply](#apply)
 * [canConnectTo](#canconnectto)
