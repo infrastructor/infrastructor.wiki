@@ -13,7 +13,7 @@ Go to the infrastructor folder and run the gradle wrapper:
 ```
 
 #### fast build
-To omit all tests use `-x test` parameter:
+To omit tests execution use `-x test` parameter:
 ```
 ./gradlew clean build -x test
 ```
