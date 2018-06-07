@@ -1,4 +1,3 @@
-# External configurations
 It is possible to load configurations from an external file. This makes the configuration files reusable between multiple provisioning scripts.
 
 ### Loading provision script scope configuration with 'config' function
