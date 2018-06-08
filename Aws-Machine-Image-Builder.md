@@ -1,6 +1,6 @@
 Aws Machine Image Builder helps to create a customized machine image which can be used later to launch an EC2 instance. The image builder launches a temporary EC2 instance (base instance), runs provisioning tasks and then builds an AMI based on it. As a final step the temporary instance can be terminated.  
 
-#### Attributes
+### Attributes
 | Attribute          | Type    | Optional | Default Value | Description                                             |
 | ------------------ | ------- | -------- | ------------- | ------------------------------------------------------- |
 | awsAccessKeyId     | String  | no       | null          | AWS access key id                                       |
@@ -14,22 +14,18 @@ Aws Machine Image Builder helps to create a customized machine image which can b
 | waitingDelay       | Integer | yes      | 3000          | A delay between checks for long running operations (ms) |
 | node               | Closure | yes      | null          | A base node specification. See an example below         |
 
-##### Example:
+### Example:
 ```groovy
 def imageId = awsMachineImage {
-
   awsAccessKeyId     = AWS_ACCESS_KEY_ID
   awsAccessSecretKey = AWS_SECRET_ACCESS_KEY
   awsRegion          = 'eu-central-1'
-
   imageName          = 'my-image'
   recreate           = true
   usePublicIp        = true
   terminateInstance  = true
-  
   waitingCount       = 100  
   waitingDelay       = 3000
-
   node {
     name             = 'dummy'
     imageId          = 'ami-12345678'
@@ -46,16 +42,13 @@ def imageId = awsMachineImage {
       deleteOnTermination = true
     }
   }
-
 }.build {
-
   task name: 'install docker', actions: {
     shell user: 'root', command: '''
         curl -Ssl https://get.docker.com | sh
         usermod -aG docker ubuntu
       '''
   }
-
 }
 
 info "IMAGE ID: $imageId"
