@@ -1,21 +1,25 @@
-List of currently implemented actions and utility functions:
-* [action](#action)
-* [apply](#apply)
-* [canConnectTo](#canconnectto)
-* [directory](#directory)
-* [fetch](#fetch)
-* [file](#file)
-* [group](#group)
-* [httpGet](#httpget)
-* [input](#input)
-* [insertBlock](#insertblock)
-* [replace](#replace)
-* [replaceLine](#replaceline)
-* [retry](#retry)
-* [shell](#shell)
-* [template](#template)
-* [upload](#upload)
-* [user](#user)
+### List of available actions
+| Action                              | Description                                                 |
+| ----------------------------------- | ----------------------------------------------------------- |
+| [action](#action)                   | register a custom action in the node execution context      |
+| [apply](#apply)                     | run a closure within current node context                   |
+| [canConnectTo](#canconnectto)       | check TCP port connectivity                                 |
+| [config](../External-Configuration) | parse a configuration file using ConfigSlurper              |
+| [directory](#directory)             | create a new directory on a remote host                     |
+| [fetch](#fetch)                     | fetche a file from a remote host                            |
+| [file](#file)                       | create a new file with a specified content                  |
+| [group](#group)                     | create a group on a remote host                             |
+| [httpGet](#httpget)                 | a basic HTTP GET call                                       |
+| [input](#input)                     | ask for user input: a plain value or a secret               |
+| [insertBlock](#insertblock)         | insert a block of text to a file specified on a remote host |
+| [replace](#replace)                 | replace a text block in a file using a regexp               |
+| [replaceLine](#replaceline)         | replace a line in a text file on a remote host              |
+| [retry](#retry)                     | tries to execute a code block for a specified times         |
+| [shell](#shell)                     | run a shell command on a remote host                        |
+| [template](#template)               | run a shell command on a remote host                        |
+| [upload](#upload)                   | upload a file to a remote host                              |
+| [user](#user)                       | create a user on a remote host                              |
+
 
 ## action
 available since version 0.1.9
