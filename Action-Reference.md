@@ -28,12 +28,14 @@ available since version 0.1.9
 Registers a custom action in the node execution context.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                                        |
-| --------- | ------- | -------- | ------------- | -------------------------------------------------- |
-| name      | String  | no       | empty string  | a name of an action                                |
-| closure   | Closure | no       | empty closure | a closure to run                                   |
+| Attribute | Type    | Optional | Default Value | Description                                                 |
+| --------- | ------- | -------- | ------------- | ----------------------------------------------------------- |
+| name      | String  | no       | empty string  | a name of an action                                         |
+| closure   | Closure | yes      | null          | a closure to run (either a closure or a file must be specified) |
+| file      | String  | yes      | null          | a file with a closure (either a closure or a file must be specified) |
 
 #### Examples
+##### registration of a local closure
 ```groovy
 // custom action definition 
 action name: 'print_uptime', closure: {
@@ -49,6 +51,33 @@ inlineInventory {
     password = 'devops'
   }
 }.provision {
+  task name: 'example', actions: {
+    // the custom action is avalable in the node execution context
+    print_uptime() 
+  }
+}
+
+inventory.shutdown()
+```
+##### registration of an external closure
+_myaction.groovy:_
+```groovy
+// custom action definition 
+return {
+  def result = shell 'uptime'
+  info "$node.id uptime: ${result.output.trim()}"
+}
+```
+```groovy
+inlineInventory {
+  node {
+    host = 'localhost'
+    port = 10022
+    username = 'devops'
+    password = 'devops'
+  }
+}.provision {
+  action name: 'print_uptime', file: 'myaction.groovy'
   task name: 'example', actions: {
     // the custom action is avalable in the node execution context
     print_uptime() 
