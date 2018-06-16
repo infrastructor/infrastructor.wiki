@@ -23,12 +23,12 @@ inlineInventory {
     actions = {
       // some actions here
     } 
-    onSuccess = {
+    onSuccess = { // deprecated
       task actions: {
         // it is possible to run a set of actions if the main task has been executed successfully
       }
     }
-    onFailure = {
+    onFailure = { // deprecated
       task actions: {
         // it is possible to run a set of actions if the main task has been failed
       }
@@ -46,8 +46,8 @@ Task element can have following attributes:
 | filter    | Closure | yes      | { true }        | a filtering expression to specify a subset of node to run actions on |
 | parallel  | Integer | yes      | 1               | a number of nodes the task can be run on at the same time            |
 | actions   | Closure | no       | empty           | a set of actions to run                                              |
-| onSuccess | Closure | yes      | empty closure   | a set of actions to run if the task has finished without errors      |
-| onFailure | Closure | yes      | throw exception | a set of actions to run if the task has finished with an error       |
+| _(deprecated)_ onSuccess | Closure | yes      | empty closure   | a set of actions to run if the task has finished without errors      |
+| _(deprecated)_ onFailure | Closure | yes      | throw exception | a set of actions to run if the task has finished with an error       |
 
 #### Node filtering expression
 With the node filtering expression (NFE) we can define where to run the task. NFE is a closure which operates with string representation of the node tags.
