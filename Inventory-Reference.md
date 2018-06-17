@@ -98,11 +98,11 @@ inlineInventory {
 
 Defines an inventory in the external file
 
-| Attribute | Type         | Optional | Default Value | Description                                       |
-| --------- | ------------ | -------- | ------------- | ------------------------------------------------- |
-| files     | String, List | no       | empty         | inventory file paths                              |
-| params    | Map          | yes      | empty         | a map of properties to pass to inventory                        |
-| provision | Closure      | yes      | empty         | a provisioning plan to run                        |
+| Attribute | Type         | Optional | Default Value | Description                              |
+| --------- | ------------ | -------- | ------------- | ---------------------------------------- |
+| files     | String, List | no       | empty         | inventory file paths                     |
+| params    | Map          | yes      | empty         | a map of properties to pass to inventory |
+| provision | Closure      | yes      | empty         | a provisioning plan to run               |
 
 #### Examples
 my_inventory.groovy:
@@ -166,7 +166,7 @@ fileInventory(files: "my_inventory.groovy", params: [KEYFILE: 'path/to/private.k
 ### AWS Inventory
 AWS Inventory allows you to select a set of running AWS instances and provision them with Infrastructor.
 
-It is possible to define which instances are part of an inventory as well as how to establish an SSH connection to them:
+It is possible to define which instances will be included to an inventory as well as how to establish an SSH connection to them:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     username = 'ubuntu'
@@ -215,7 +215,7 @@ awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
     }
   }
 ```
-All examples above use tag "managed = true" as a sign that the EC2 instance is a part of inventory. If instances have more than just one tag, we can group them and apply specific setup for each group:
+All examples above use tag "managed = true" as a sign that the EC2 instance is a part of inventory. If instances have more than just one tag, we can group them and apply a specific setup procedure for each group:
 
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
@@ -243,11 +243,11 @@ infrastructor run -f setup.groovy \
  -v MYSQL_ROOT_PASSWORD="mysql root password here"
 ```
 
-The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed state of the EC2 instances (create/remove/update) please take a look at Managed Aws Inventory.
+The Aws Inventory is a read-only inventory: it does not create or remove EC2 instances. It just scans for existing ones and apply provisioning actions. If you want to managed a state of an EC2 instance (create/remove/update) please take a look at Managed Aws Inventory.
 
 ### Managed AWS Inventory (experimental)
 
-With Managed AWS Inventory you just need to define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
+With Managed AWS Inventory you can define a target inventory state: all missing EC2 instances will be created, all redundant instances will be removed.
 
 Let's define a managed inventory with a single EC2 instance:
 ```groovy
@@ -266,8 +266,8 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   task filter: {'aws:state:removed' && 'aws:name:my-ec2-instance'}, actions: {
     // this part will be run if my-ec2-instance is going to be terminated
     // this could be useful if we want to migrate services from one node to another
-    // for example, we can backup and fetch some data here
-    // since removed instances are not part of the inventory definition, there is no way to define
+    // for example, we can backup or fetch some data here
+    // since any removed instances are not part of the inventory definition, there is no way to define
     // a node specific username, keyfile and usePublicIp properties. The default properties from ec2
     // definition will be used.
   }
@@ -275,19 +275,19 @@ managedAwsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
   task filter: {'aws:state:created' && 'aws:name:my-ec2-instance'}, actions: {
     // this part will be run if my-ec2-instance is going to be created
     // In case of service migration we can search for a backup created on a previous step
-    // and then apply the backup for a new node provisioning
+    // and then apply the backup for a newly provisioned node
   }
 
   task filter: {'aws:state:updated' && 'aws:name:my-ec2-instance'}, actions: {
-    // in this case changes which do not require instance termination have been detected,
+    // this part will be run if changes which do not require instance recreation have been detected,
     // e.g. tags or security groups changes
   }
 }
 ```
-In the example above _ec2_ defines which instances a part of a managed set: each EC2 instance in the region with tag "managed=true" considered as a part of managed set. The target state of the managed set is also defined: only one instance (my-ec2-instance) must exist. If during execution of the script _my-ec2-instance_ does not exist it will be created. If any other instances already exist they will be terminated.
+In the example above _ec2_ block defines instances of a managed set: if an EC2 instance has tag **"managed=true"** it will be added to the managed set. The target state of the managed set is also defined: only one instance (_my-ec2-instance_) must exist. If during execution of the script _my-ec2-instance_ does not exist it will be created. If any other instances already exist they will be terminated.
 In general a sequence of actions is:
-1. Find all existing EC2 instance in the specified region with specified tags.
-2. Compare current and target sets to determine which instance to create, terminate, update or don't touch.
+1. Find all existing EC2 instances in the specified region with the specified tags.
+2. Compare current and target instance sets to determine which instances to create, terminate, update or don't touch.
 3. Create new instances
 4. Update instances
 5. Run provisioning
@@ -295,30 +295,30 @@ In general a sequence of actions is:
 
 #### ec2
 
-| Attribute    | Type             | Description                                         |
-| ------------ | ---------------- | --------------------------------------------------- |
-| parallel     | Integer          | The number of threads to use to modify an inventory |
-| tags         | Map              | A set of tags to identify managed nodes             |
-| username     | Map              | A default value for node's username property        |
-| keyfile      | Map              | A default value for node's keyfile property         |
-| usePublicIp  | Map              | indicate which IP to use to connect to an instance  |
+| Attribute   | Type    | Description                                            |
+| ----------- | ------- | ------------------------------------------------------ |
+| parallel    | Integer | The number of threads to use to modify the managed set |
+| tags        | Map     | A set of tags to identify managed nodes                |
+| username    | Map     | A default value for node's username property           |
+| keyfile     | Map     | A default value for node's keyfile property            |
+| usePublicIp | Map     | indicate which IP to use to connect to an instance     |
 
 #### node
 
-| Attribute        | Type             | Description                                         |
-| ---------------- | ---------------- | --------------------------------------------------- |
-| name             | Integer          | The number of threads to use to modify an inventory |
-| imageId          | String           | AMI ID of the EC2 instance                          |
-| instanceType     | String           | EC2 instance type (e.g. t2.micro)                   |
-| subnetId         | String           | EC2 subnet Id                                       |
-| keyName          | String           | EC2 keyname                                         |
-| securityGroupIds | Set              | A set of security groups for an instance            |
-| tags             | Map              | Additional tags to associate with an instance       |
-| username         | String           | SSH username                                        |
-| keyfile          | String           | SSH private key file                                |
-| port             | Integer          | SSH port                                            |
-| metadata         | Map              | any additional data to associate with an instance   |
-| privateIp        | String           | a private ip for an instance                        |
+| Attribute        | Type    | Description                                     |
+| ---------------- | ------- | ----------------------------------------------- |
+| name             | String  | an instance name                                |
+| imageId          | String  | an AMI ID of the EC2 instance                   |
+| instanceType     | String  | an EC2 instance type (e.g. 't2.micro')          |
+| subnetId         | String  | an EC2 subnet Id                                |
+| keyName          | String  | an EC2 keyname                                  |
+| securityGroupIds | Set     | A set of security groups for an instance        |
+| tags             | Map     | Additional tags to associate with an instance   |
+| username         | String  | an SSH username                                 |
+| keyfile          | String  | an SSH private key file                         |
+| port             | Integer | an SSH port                                     |
+| metadata         | Map     | any additional data associated with an instance |
+| privateIp        | String  | a private ip for an instance                    |
 
 #### tags processing
 Infrastructor automatically maps EC2 instance tags to Node tags:
