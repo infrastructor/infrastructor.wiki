@@ -11,7 +11,7 @@ Infrastructor can be installed using [SDKMAN](https://sdkman.io):
 sdk install infrastructor
 ```
 Or you can download the latest stable release of Infrastructor from the [releases](https://github.com/infrastructor/infrastructor/releases) page. Unpack the archive and add 'bin' directory to the _PATH_ environment variable. 
-> Make sure Java Virtual Machine 1.8 or higher is installed to run Infrastructor
+> Make sure Java Virtual Machine 1.8 is installed to run Infrastructor
 
 ### Testing environment
 Now we need a node to apply or first configuration. There are many ways to setup one: Vagrant, VirtualBox, AWS EC2, etc. In this example we will run a docker container which accepts SSH connections on host's port 10022:
