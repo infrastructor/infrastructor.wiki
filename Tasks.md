@@ -76,3 +76,18 @@ inlineInventory {
   }
 }
 ```
+#### Access to current node
+It is possible to access to current node which the task is running for:
+```groovy
+inlineInventory {
+  ...
+}.provision {
+  task name: 'example 1', actions: { 
+     info "current node: $node" // variable node is always available in a task context
+  }
+
+  task name: 'example 2', actions: { current ->
+    info "current node: $current" // we can explicitly give a name to the node variable.
+  }
+}
+```
