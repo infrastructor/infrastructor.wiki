@@ -76,6 +76,25 @@ inlineInventory {
   }
 }
 ```
+#### Access to inventory during provisioning
+You can access current inventory implicitly:
+```groovy
+inlineInventory {
+  ...
+}.provision {
+  def inventorySize = inventory.size()  
+}
+```
+or explicitly:
+```groovy
+inlineInventory {
+  ...
+}.provision { currentInventory ->
+  def inventorySize = currentInventory.size()
+  def nodes = currentInventory.filter { 'someTag:someValue' }
+}
+```
+
 #### Access to current node
 It is possible to access to current node which the task is running for:
 ```groovy
@@ -86,8 +105,8 @@ inlineInventory {
      info "current node: $node" // variable node is always available in a task context
   }
 
-  task name: 'example 2', actions: { current ->
-    info "current node: $current" // we can explicitly give a name to the node variable.
+  task name: 'example 2', actions: { currentNode ->
+    info "current node: $currentNode" // we can explicitly give a name to the node variable.
   }
 }
 ```
