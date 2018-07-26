@@ -102,8 +102,8 @@ inlineInventory {
   ...
 }.provision {
   task name: 'example 1', actions: { 
-     // variable node is always available in a task context
-     info "current node: $node" 
+    // variable node is always available in a task context
+    info "current node: $node" 
   }
 
   task name: 'example 2', actions: { currentNode ->
