@@ -260,8 +260,8 @@ Fetch a file from a remote host.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
-| source    | boolean | no       | empty         | file to fetch                     |
-| target    | boolean | no       | empty         | destination file name             |
+| source    | String  | no       | empty         | file to fetch                     |
+| target    | String  | no       | empty         | destination file name             |
 
 #### Examples
 ```groovy
