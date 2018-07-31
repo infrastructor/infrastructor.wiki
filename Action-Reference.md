@@ -224,10 +224,12 @@ Create a new directory.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | target    | String  | no       | empty         | directory path                    |
 | owner     | String  | yes      | empty         | set owner of the directory        |
 | group     | String  | yes      | empty         | set group of the directory        |
 | mode      | String  | yes      | empty         | mode of the directory             |
+
 
 #### Examples
 ```groovy
@@ -260,6 +262,7 @@ Fetch a file from a remote host.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | source    | String  | no       | empty         | file to fetch                     |
 | target    | String  | no       | empty         | destination file name             |
 
@@ -288,6 +291,7 @@ Create a file with a specific content.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | ----------| ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | target    | String  | no       | empty         | destination file name             |
 | content   | String  | yes      | empty         | content to write to the file      |
 | owner     | String  | yes      | empty         | set owner of the file             |
@@ -326,6 +330,7 @@ Create a new group.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | name      | String  | no       | empty         | group name                        |
 | gid       | Integer | yes      | empty         | group id                          |
 
@@ -422,6 +427,7 @@ Insert a block of text into a file.
 | Attribute | Type           | Optional | Default Value | Description                             |
 | ----------| -------------- | -------- | ------------- | --------------------------------------- |
 | user      | String         | yes      | empty         | run the action as a specific user       |
+| sudopass  | String         | yes      | empty         | sudo password                           |
 | block     | String         | no       | empty         | a text block to insert                  |
 | position  | Enum / Integer | yes      | START         | where to insert the block: START or END |
 | target    | String         | no       | empty         | target file path                        |
@@ -461,6 +467,7 @@ Replace a text block in a file using a regexp.
 | Attribute | Type    | Optional | Default Value | Description                                           |
 | --------- | ------- | -------- | ------------- | ----------------------------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user                     |
+| sudopass  | String  | yes      | empty         | sudo password                                         |
 | regexp    | String  | no       | empty         | a regular expression to search a text blok to replace |
 | content   | String  | yes      | empty         | a replacement content                                 |
 | all       | boolean | yes      | false         | if 'true' replace all occurrences                     |
@@ -514,6 +521,7 @@ Replace a line in a text file using a regexp.
 | Attribute | Type    | Optional | Default Value | Description                                               |
 | --------- | ------- | -------- | ------------- | --------------------------------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user                         |
+| sudopass  | String  | yes      | empty         | sudo password                                             |
 | target    | String  | no       | empty         | a target file path                                        |
 | regexp    | String  | no       | empty         | a regular expression to search for a text line to replace |
 | line      | String  | yes      | empty         | a replacement content                                     |
@@ -587,6 +595,7 @@ Run a single shell command or a set of shell commands.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | command   | String  | no       | empty         | a command to run                  |
 
 #### Examples
@@ -643,6 +652,7 @@ Create a text file based on a given template using groovy.text.SimpleTemplateEng
 | Attribute      | Type    | Optional | Default Value | Description                                    |
 | -------------- | ------- | -------- | ------------- | ---------------------------------------------- |
 | user           | String  | yes      | empty         | run the action as a specific user              |
+| sudopass       | String  | yes      | empty         | sudo password                                  |
 | source         | String  | no       | empty         | a path to template file                        |
 | bindings       | Map     | yes      | empty         | a map of properties to substitute with         |
 | decryptionKey  | String  | no       | empty         | a decryption key if the template was encrypted |
@@ -698,6 +708,7 @@ Upload a file or a folder to a remote host.
 | Attribute     | Type    | Optional | Default Value | Description                                  |
 | ------------- | ------- | -------- | ------------- | -------------------------------------------- |
 | user          | String  | yes      | empty         | run the action as a specific user            |
+| sudopass      | String  | yes      | empty         | sudo password                                |
 | source        | String  | no       | empty         | a source file path                           |
 | target        | String  | no       | empty         | a target file path                           |
 | includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)        |
@@ -763,6 +774,7 @@ Create a user.
 | Attribute | Type    | Optional | Default Value | Description                       |
 | --------- | ------- | -------- | ------------- | --------------------------------- |
 | user      | String  | yes      | empty         | run the action as a specific user |
+| sudopass  | String  | yes      | empty         | sudo password                     |
 | name      | String  | no       | empty         | user's name                       |
 | uid       | String  | yes      | empty         | user's uid                        |
 | shell     | String  | yes      | empty         | user's shell                      |
