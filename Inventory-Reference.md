@@ -41,6 +41,7 @@ A node can have following attributes:
 | username  | String  | no       | empty         | SSH user name                                     |
 | password  | String  | yes      | empty         | SSH password                                      |
 | keyfile   | String  | yes      | empty         | path to SSH private key file                      |
+| keypass   | String  | yes      | empty         | SSH privete key file passphrase                   |
 | tags      | Map     | yes      | empty         | a map of tags (key/value pairs) to group nodes by |
 | metadata  | Map     | yes      | empty         | any metadata to associate with the node           |
 
