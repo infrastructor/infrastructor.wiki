@@ -592,11 +592,12 @@ inlineInventory {
 Run a single shell command or a set of shell commands.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                       |
-| --------- | ------- | -------- | ------------- | --------------------------------- |
-| user      | String  | yes      | empty         | run the action as a specific user |
-| sudopass  | String  | yes      | empty         | sudo password                     |
-| command   | String  | no       | empty         | a command to run                  |
+| Attribute | Type    | Optional | Default Value | Description                          |
+| --------- | ------- | -------- | ------------- | ------------------------------------ |
+| user      | String  | yes      | empty         | run the action as a specific user    |
+| sudopass  | String  | yes      | empty         | sudo password                        |
+| failsafe  | Boolean | yes      | true          | stop execution if exit code is not 0 |
+| command   | String  | no       | empty         | a command to run                     |
 
 #### Examples
 Single line execution mode will run the specified command on a remote host with *sudo* word concatenation if a user is set *user = 'someuser'*, e.g. *sudo -s -u $user command*:
