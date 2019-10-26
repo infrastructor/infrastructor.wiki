@@ -14,7 +14,7 @@ Or you can download the latest stable release of Infrastructor from the [release
 > Make sure Java Virtual Machine 1.8 is installed to run Infrastructor
 
 ### Testing environment
-Now we need a node to apply our first configuration. There are many ways to setup one: Vagrant, VirtualBox, AWS EC2, etc. In this example we will run a docker container which accepts SSH connections on host's port 10022:
+Now we need a node to apply our first configuration. There are many ways to setup one: Vagrant, VirtualBox, AWS EC2, etc. In this example we will run a docker container which accepts SSH connections on host port 10022:
 ```
 docker run -d -p 10022:22 --name infra-test infrastructor/ubuntu-sshd:latest
 ```  
