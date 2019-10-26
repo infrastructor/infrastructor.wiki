@@ -68,8 +68,8 @@ Decryption password:
 
 ### Encryption supported actions
 There are 2 actions which currently support encrypted files:
-- upload - only FULLy encrypted files are supported
-- template - both types (FULL, PART) of encryption is supported
+- [upload](../Action-Reference#upload) - only FULLy encrypted files are supported
+- [template](../Action-Reference#template) - both types (FULL, PART) of encryption is supported
 
 An example of the **upload** action:
 ```groovy
