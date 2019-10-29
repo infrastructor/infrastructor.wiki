@@ -14,7 +14,7 @@ env {
   }
 }
 ```
-To load a configuration file we can use **config** utility function which uses ConfigSlurper. It can be called from any place in the provisioning script. The **config** function needs only one parameter - a path to a configuration file to load:
+To load a configuration file we can use `config` utility function which uses ConfigSlurper. It can be called from any place in the provisioning script. The `config` function needs only one parameter - a path to a configuration file to load:
 ```groovy
 def configuration = config 'configuration_example.groovy'
 
@@ -32,8 +32,8 @@ inlineInventory { // ...
 }
 ```
 
-### System wide configuration 'settings.groovy': 
-System wide settings are located in the _${user.home}/.infrastructor/settings.groovy_. This file is also loaded with ConfigSlurper when provisioning is starting up. 
+### System wide configuration 'settings.groovy'
+System wide settings are located in the `${user.home}/.infrastructor/settings.groovy`. This file is also loaded with ConfigSlurper when provisioning is starting up. 
 
 Settings file example:
 ```groovy
@@ -48,7 +48,7 @@ env {
   }
 }
 ```
-These properties are directly accessible by a provisioning script:
+These properties are directly accessible by a provisioning script with a predefined `configuration` variable:
 ```groovy
 inlineInventory { // ...
 }.provision {
@@ -63,7 +63,8 @@ inlineInventory { // ...
   }
 }
 ```
-Command line parameters override settings properties:
+### System wide configuration and command line parameters
+It is possible override default settings with command line parameters.
 
 Settings file example:
 ```groovy
@@ -89,9 +90,9 @@ message: message from CLI
 ```
 
 ### Settings profiles
-Data in the settings.groovy can be grouped by profiles.
+Data in the `settings.groovy` can be grouped by profiles.
 
-settings.groovy:
+Let's define 2 profiles `test` and `live` in the `settings.groovy`:
 ```groovy
 test {
   AWS_ACCESS_KEY_ID = "XXXXX"
@@ -104,7 +105,7 @@ live {
   AWS_REGION = "CCCCC"
 }
 ```
-To activate a specific profile **-P** or **--profile** parameters can be used:
+To activate a specific profile `-P` or `--profile` parameters can be used:
 ```
 $ infrastructor run -f provisioning_script.groovy -P live
 ```
