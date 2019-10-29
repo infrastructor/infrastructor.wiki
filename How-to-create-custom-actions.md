@@ -65,9 +65,8 @@ inventory.provision {
         }
 
         // mixed syntax
-        aptInstall(update: true) {
+        aptInstall(updateCache: true) {
             name = 'htop'
-            updateCache = true
         }  
     }
 }
