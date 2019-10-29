@@ -1,6 +1,6 @@
 It is possible to load configurations from an external file. This makes the configuration files reusable between multiple provisioning scripts.
 
-### Loading provision script scope configuration with 'config' function
+### Loading configuration files with 'config' function
 Configuration file example (configuration_example.groovy):
 ```groovy
 env {
@@ -14,7 +14,7 @@ env {
   }
 }
 ```
-To load a configuration file we can use **config** utility function. It can be called from any place in the provisioning script. The **config** function needs only one parameter - a path to a configuration file to load:
+To load a configuration file we can use **config** utility function which uses ConfigSlurper. It can be called from any place in the provisioning script. The **config** function needs only one parameter - a path to a configuration file to load:
 ```groovy
 def configuration = config 'configuration_example.groovy'
 
@@ -33,7 +33,7 @@ inlineInventory { // ...
 ```
 
 ### System wide configuration 'settings.groovy': 
-System wide settings are located in the _${user.home}/.infrastructor/settings.groovy_. This file is loaded with ConfigSlurper when provisioning is starting up. 
+System wide settings are located in the _${user.home}/.infrastructor/settings.groovy_. This file is also loaded with ConfigSlurper when provisioning is starting up. 
 
 Settings file example:
 ```groovy
