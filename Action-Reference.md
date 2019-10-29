@@ -25,7 +25,7 @@
 available since version 0.1.9
 
 #### Description
-Registers a custom action in the node execution context.
+Registers a [custom action](../How-to-create-custom-actions) in the node execution context. 
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description                                                 |
