@@ -19,20 +19,11 @@ inlineInventory {
     // some actions here
   }
   
-  task(name: 'simple task', parallel: 5, filter: {'db_tag:true' && 'priority_tag:1'}) {
+  task(name: 'simple task', filter: {'db_tag:true' && 'priority_tag:1'}) {
+    parallel = 5
     actions = {
       // some actions here
     } 
-    onSuccess = { // deprecated
-      task actions: {
-        // it is possible to run a set of actions if the main task has been executed successfully
-      }
-    }
-    onFailure = { // deprecated
-      task actions: {
-        // it is possible to run a set of actions if the main task has been failed
-      }
-    }
   } 
 }
 ```
