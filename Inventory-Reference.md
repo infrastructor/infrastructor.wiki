@@ -9,27 +9,27 @@ List of implemented inventories:
 Inline Inventory defines a set of node to setup within the same file where setup scenario is defined:
 ```groovy
 inlineInventory {
-    // single line declaration
-    node host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web: true]
-    node host: 'server-2', username: 'devops', password: 'secret', tags: [db: true, priority: 2]
-    // mixed declaration
-    node(id: 'node_A', host: 'server-3') {
-      username = 'devops'
-      keyfile = 'another.key'
-      tags = [db: true, priority: 0]
-    }
-    // multiline declaration
-    node {
-      id = 'node_B'
-      host = 'server-4'
-      username = 'devops'
-      keyfile  = 'devops.key'
-      tags     = [monitoring: true, priority: 2]
-      metadata = [mydata: 'some data here']
-    }
-  }.provision {
-    // setup actions will be here
+  // single line declaration
+  node host: 'server-1', username: 'devops', keyfile: 'private.key', tags: [web:true]
+  node host: 'server-2', username: 'devops', password: 'secret', tags: [db: true,priority: 2]
+  // mixed declaration
+  node(id: 'node_A', host: 'server-3') {
+    username = 'devops'
+    keyfile = 'another.key'
+    tags = [db: true, priority: 0]
   }
+  // multiline declaration
+  node {
+    id = 'node_B'
+    host = 'server-4'
+    username = 'devops'
+    keyfile  = 'devops.key'
+    tags     = [monitoring: true, priority: 2]
+    metadata = [mydata: 'some data here']
+  }
+}.provision {
+  // setup actions will be here
+}
 ```
 A node can have following attributes:
 
@@ -49,25 +49,29 @@ A node can have following attributes:
 ##### example 1
 Define an inline inventory with 2 nodes and a simple setup script:
 ```groovy
-inlineInventory {
-    node host: 'mywebhost', username: 'devops', keyfile: 'path/to/private.key', tags: [web: true]
-    node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
-  }.provision {
-    task name: 'install common packages', parallel: 2, actions: { // run on all nodes
-      shell user: 'root', command: '''
-        apt update
-        apt install docker.io
-      '''
-    }
-    task name: 'run a mysql docker container', filter: {'db:true'}, actions: {
-      // run on nodes where 'db:true' tag exists
-      shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest'
-    }
-    task name: 'run a tomcat docker container', filter: {'web:true'}, actions: {
-      // run on nodes where 'web:true' tag exists
-      shell 'docker run -p 8080:8080 tomcat:latest'
-    }
+def inventory = inlineInventory {
+  node host: 'mywebhost', username: 'devops', keyfile: 'path/to/private.key', tags: [web: true]
+  node host: 'mydbhost',  username: 'devops', keyfile: 'path/to/private.key', tags: [db: true]
+}
+
+inventory.provision {
+  task name: 'install common packages', parallel: 2, actions: { // run on all nodes
+    shell user: 'root', command: '''
+      apt update
+      apt install docker.io
+    '''
   }
+
+  task name: 'run a mysql docker container', filter: {'db:true'}, actions: {
+    // run on nodes where 'db:true' tag exists
+    shell 'docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest'
+  }
+
+  task name: 'run a tomcat docker container', filter: {'web:true'}, actions: {
+    // run on nodes where 'web:true' tag exists
+    shell 'docker run -p 8080:8080 tomcat:latest'
+  }
+}
 ```
 MYSQL_ROOT_PASSWORD will be substituted during execution:
 ```
@@ -77,22 +81,22 @@ infrastructor run -f example.groovy -v MYSQL_ROOT_PASSWORD=mysecret
 Use some Groovy syntax sugar for inline inventory declaration:
 ```groovy
 inlineInventory {
-    (0..4).each {
-      node {
-        host = "webserver-$it"
-        username = 'devops'
-        keyfile = 'path/to/private.key'
-        tags = [web: true]
-      }
-    }
-  }.provision {
-    task parallel: 5, actions: {
-      shell "sudo apt update"
-      ['tmux', 'htop', 'mc'].each { pkg ->
-        shell "sudo apt install $pkg -y"
-      }
+  (0..4).each {
+    node {
+      host = "webserver-$it"
+      username = 'devops'
+      keyfile = 'path/to/private.key'
+      tags = [web: true]
     }
   }
+}.provision {
+  task parallel: 5, actions: {
+    shell "sudo apt update"
+    ['tmux', 'htop', 'mc'].each { pkg ->
+      shell "sudo apt install $pkg -y"
+    }
+  }
+}
 ```
 
 ### File Inventory
@@ -151,7 +155,9 @@ fileInventory("my_inventory.groovy", "another_inventory.groovy").provision: {
 }
 ```
 
-Passing parameters to an inventory file:
+The following example shows how to pass parameters to an inventory file.
+
+my_inventory_groovy:
 ```groovy
 node host: 'mywebhost', username: 'devops', keyfile: KEYFILE, tags: [web: true]
 node host: 'mydbhost',  username: 'devops', keyfile: KEYFILE, tags: [db: true]
@@ -170,76 +176,76 @@ AWS Inventory allows you to select a set of running AWS instances and provision 
 It is possible to define which instances will be included to an inventory as well as how to establish an SSH connection to them:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-    username = 'ubuntu'
-    keyfile  = 'resources/aws/aws_infrastructor_ci'
-    usePublicIp = true
-    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.provision {
-    // setup logic will be here
-  }
+  username = 'ubuntu'
+  keyfile  = 'resources/aws/aws_infrastructor_ci'
+  usePublicIp = true
+  tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
+}.provision {
+  // setup logic will be here
+}
 ```
 Then we can run some tasks. Let's print all nodes from the inventory:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-    username = 'ubuntu'
-    keyfile  = 'resources/aws/aws_infrastructor_ci'
-    usePublicIp = true
-    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.provision {
-    task name: 'example', actions: {
-      info "Node ID: ${node.id}"
-    }
+  username = 'ubuntu'
+  keyfile  = 'resources/aws/aws_infrastructor_ci'
+  usePublicIp = true
+  tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
+}.provision {
+  task name: 'example', actions: {
+    info "Node ID: ${node.id}"
   }
+}
 ```
 
 The scripts above can be run from the command line:
 ```
 infrastructor run -f setup.groovy \
  -v AWS_ACCESS_KEY_ID="your AWS access key here" \
- -v AWS_SECRET_KEY=|"your AWS access secret key here" \
+ -v AWS_SECRET_KEY="your AWS access secret key here" \
  -v AWS_REGION="your AWS region here"
 ```
 
 Let's install some packages using apt:
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-    username = 'ubuntu'
-    keyfile  = 'resources/aws/aws_infrastructor_ci'
-    usePublicIp = true
-    tags = [managed: 'true'] // all hosts with tag "managed = true" will be added to inventory.
-  }.provision {
-    task name: 'example', actions: {
-      shell "sudo apt update"
-      ['mc', 'tmux', 'htop'].each {
-        shell sudo: true, command: "apt install $it -y"
-      }
+  username = 'ubuntu'
+  keyfile  = 'resources/aws/aws_infrastructor_ci'
+  usePublicIp = true
+  tags = [managed: 'true'] // all hosts with tag "managed = true" will be added toinventory.
+}.provision {
+  task name: 'example', actions: {
+    shell "sudo apt update"
+    ['mc', 'tmux', 'htop'].each {
+      shell sudo: true, command: "apt install $it -y"
     }
   }
+}
 ```
 All examples above use tag "managed = true" as a sign that the EC2 instance is a part of inventory. If instances have more than just one tag, we can group them and apply a specific setup procedure for each group:
 
 ```groovy
 awsInventory(AWS_ACCESS_KEY_ID, AWS_SECRET_KEY, AWS_REGION) {
-    username = 'ubuntu'
-    keyfile  = 'resources/aws/aws_infrastructor_ci'
-    usePublicIp = true
-    // all hosts with tag "managed = true" will be added to inventory.
-    tags = [managed: 'true']
-  }.provision {
-    task filter: {'db:true'}, actions: {
-      shell "docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD mysql:latest"
-    }
-    // supposing that we have 2 instances with tag "web=true" and we want to setup them in parallel
-    task filter: {'web:true'}, parallel: 2, actions: {
-      shell "docker run -p 8080:8080 tomcat:latest"
-    }
+  username = 'ubuntu'
+  keyfile  = 'resources/aws/aws_infrastructor_ci'
+  usePublicIp = true
+  // all hosts with tag "managed = true" will be added to inventory.
+  tags = [managed: 'true']
+}.provision {
+  task filter: {'db:true'}, actions: {
+    shell "docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORDmysql:latest"
   }
+  // supposing that we have 2 instances with tag "web=true" and we want to setup themin parallel
+  task filter: {'web:true'}, parallel: 2, actions: {
+    shell "docker run -p 8080:8080 tomcat:latest"
+  }
+}
 ```
 So we can run the script above:
 ```
 infrastructor run -f setup.groovy \
  -v AWS_ACCESS_KEY_ID="your AWS access key here" \
- -v AWS_SECRET_KEY=|"your AWS access secret key here" \
+ -v AWS_SECRET_KEY="your AWS access secret key here" \
  -v AWS_REGION="your AWS region here" \
  -v MYSQL_ROOT_PASSWORD="mysql root password here"
 ```
