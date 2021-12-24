@@ -6,7 +6,7 @@
 | [canConnectTo](#canconnectto)       | check TCP port connectivity                                 |
 | [config](../External-Configuration) | parse a configuration file using ConfigSlurper              |
 | [directory](#directory)             | create a new directory on a remote host                     |
-| [fetch](#fetch)                     | fetche a file from a remote host                            |
+| [fetch](#fetch)                     | fetch a file from a remote host                            |
 | [file](#file)                       | create a new file with a specified content                  |
 | [group](#group)                     | create a group on a remote host                             |
 | [httpGet](#httpget)                 | a basic HTTP GET call                                       |
@@ -52,7 +52,7 @@ inlineInventory {
   }
 }.provision {
   task name: 'example', actions: {
-    // the custom action is avalable in the node execution context
+    // the custom action is available in the node execution context
     print_uptime() 
   }
 }
@@ -79,7 +79,7 @@ inlineInventory {
 }.provision {
   action name: 'print_uptime', file: 'myaction.groovy'
   task name: 'example', actions: {
-    // the custom action is avalable in the node execution context
+    // the custom action is available in the node execution context
     print_uptime() 
   }
 }
@@ -185,7 +185,7 @@ inlineInventory {
 ## canConnectTo
 
 #### Description
-Check if connectivity is avaiable for a TCP port.
+Check if connectivity is available for a TCP port.
 
 #### Attributes
 | Attribute | Type    | Optional | Default Value | Description       |
@@ -464,17 +464,17 @@ inlineInventory {
 Replace a text block in a file using a regexp.
 
 #### Attributes
-| Attribute | Type    | Optional | Default Value | Description                                           |
-| --------- | ------- | -------- | ------------- | ----------------------------------------------------- |
-| user      | String  | yes      | empty         | run the action as a specific user                     |
-| sudopass  | String  | yes      | empty         | sudo password                                         |
-| regexp    | String  | no       | empty         | a regular expression to search a text blok to replace |
-| content   | String  | yes      | empty         | a replacement content                                 |
-| all       | boolean | yes      | false         | if 'true' replace all occurrences                     |
-| target    | String  | no       | empty         | a target file path                                    |
-| owner     | String  | yes      | empty         | set owner of the file                                 |
-| group     | String  | yes      | empty         | set group of the file                                 |
-| mode      | String  | yes      | empty         | mode of the file                                      |
+| Attribute | Type    | Optional | Default Value | Description                                            |
+| --------- | ------- | -------- | ------------- | ------------------------------------------------------ |
+| user      | String  | yes      | empty         | run the action as a specific user                      |
+| sudopass  | String  | yes      | empty         | sudo password                                          |
+| regexp    | String  | no       | empty         | a regular expression to search a text block to replace |
+| content   | String  | yes      | empty         | a replacement content                                  |
+| all       | boolean | yes      | false         | if 'true' replace all occurrences                      |
+| target    | String  | no       | empty         | a target file path                                     |
+| owner     | String  | yes      | empty         | set owner of the file                                  |
+| group     | String  | yes      | empty         | set group of the file                                  |
+| mode      | String  | yes      | empty         | mode of the file                                       |
 
 #### Examples
 ```groovy
