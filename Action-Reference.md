@@ -596,7 +596,7 @@ Run a single shell command or a set of shell commands.
 | --------- | ------- | -------- | ------------- | ------------------------------------ |
 | user      | String  | yes      | empty         | run the action as a specific user    |
 | sudopass  | String  | yes      | empty         | sudo password                        |
-| failsafe  | Boolean | yes      | true          | stop execution if exit code is not 0 |
+| failfast  | Boolean | yes      | true          | stop execution if exit code is not 0 |
 | command   | String  | no       | empty         | a command to run                     |
 
 #### Examples
