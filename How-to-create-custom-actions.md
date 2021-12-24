@@ -76,7 +76,7 @@ inventory.shutdown()
 
 ## External actions
 
-In order to use a custom action in serveral provisioning scripts it can be defined in a separated file. Then the action can be loaded using _load_ function.
+In order to use a custom action in several provisioning scripts it can be defined in a separated file. Then the action can be loaded using _load_ function.
 
 _print_uptime.groovy:_
 ```groovy
@@ -101,7 +101,7 @@ def inventory = inlineDockerInventory {
 // run a provisioning plan
 inventory.provision {
     task name: 'example', actions: {
-        // the custom action is avalable in the node execution context
+        // the custom action is available in the node execution context
         print_uptime() 
     }
 }
