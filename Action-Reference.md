@@ -667,7 +667,7 @@ Create a text file based on a given template using groovy.text.SimpleTemplateEng
 mytemplate.txt:
 ```
 database.host=${databaseHost}
-database.host=${databasePort}
+database.port=${databasePort}
 ```
 Setup script:
 ```groovy
