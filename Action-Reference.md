@@ -712,9 +712,9 @@ Upload a file or a folder to a remote host.
 | sudopass      | String  | yes      | empty         | sudo password                                |
 | source        | String  | no       | empty         | a source file path                           |
 | target        | String  | no       | empty         | a target file path                           |
-| includes      | String  | no       | empty         | include file pattern (e.g. **/*.conf)        |
-| excludes      | String  | no       | empty         | exclude file pattern (e.g. *.conf)           |
-| decryptionKey | String  | no       | empty         | a decryption key (if the file was encrypted) |
+| includes      | String  | yes      | empty         | include file pattern (e.g. **/*.conf)        |
+| excludes      | String  | yes      | empty         | exclude file pattern (e.g. *.conf)           |
+| decryptionKey | String  | yes      | empty         | a decryption key (if the file was encrypted) |
 | owner         | String  | yes      | empty         | set owner of the file                        |
 | group         | String  | yes      | empty         | set group of the file                        |
 | mode          | String  | yes      | empty         | mode of the file                             |
